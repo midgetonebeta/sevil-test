@@ -9700,6 +9700,11 @@ trigger2 = StateNo = 200
 trigger2 = MoveGuarded
 trigger3 = StateNo = 400
 trigger3 = MoveGuarded
+; Combo into it when a light attack lands
+trigger4 = StateNo = [200,205] || StateNo = 230
+trigger4 = MoveHit
+trigger5 = StateNo = 400 || StateNo = 430
+trigger5 = MoveHit
 value = 6500
 
 ;---------------------------------------------------------------------------
