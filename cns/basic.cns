@@ -120,10 +120,10 @@ run.back = -9.5
 jump.neu = 0,-9.2
 jump.back = -3.1,-9.2
 jump.fwd = 3.3,-9.2
-runjump.fwd = 3.6,9.6
+runjump.fwd = 3.6,-9.6
 airjump.neu = 0,-9.6
-airjump.back = -2.55,-9.25
-airjump.fwd = 2.5,-9.25
+airjump.back = -2.55
+airjump.fwd = 2.5
 
 [Movement]
 airjump.num = 0
