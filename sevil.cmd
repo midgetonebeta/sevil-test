@@ -3142,6 +3142,6 @@ value = 1
 ; Turn A.I. off again when the computer stops controlling him
 [State -1]
 type = VarSet
-trigger1 = AILevel = 0 && Var(59) = 1
+trigger1 = AILevel = 0 && Var(59) = [1,2]
 v = 59
 value = 0
