@@ -8676,7 +8676,7 @@ type = ChangeState
 triggerall = RoundState = 2 && (Var(59) = 2)
 triggerall = (StateType = A) && (StateType != L)
 triggerall = P2Life != 0
-trigger1 = StateNo = [154,155]
+triggerall = StateNo = [154,155]
 trigger1 = Time >= 5
 trigger2 = P2MoveType = A
 trigger2 = Time > 2 
