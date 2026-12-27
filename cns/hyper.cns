@@ -318,7 +318,7 @@ postype = p1
 offset = -200,-100
 velocity = 15
 attr = S,HP
-animtype = Heavy
+animtype = Hard
 air.animtype = Back
 damage = 24,12
 getpower = 0,0
@@ -358,7 +358,7 @@ sprpriority = -100
 
 [State 6000, 12]
 type = Explod
-trigger1 = (RoundState = 3) && (NumExplod(8400) < 1) && (P2Life <= 0) && (Alive = 1) && (ProjHitHit(6010) = 1)
+trigger1 = (RoundState = 3) && (NumExplod(8400) < 1) && (P2Life <= 0) && (Alive = 1) && (ProjHit6010 = 1)
 ID = 8400
 anim = 8410
 postype = Back
@@ -867,7 +867,7 @@ trigger1 = AnimElem = 4 || AnimElem = 16
 trigger2 = AnimElem = 28 || AnimElem = 40
 trigger3 = AnimElem = 52 || AnimElem = 64
 id = 6200
-animtype =  Heavy
+animtype =  Hard
 attr = S, HA
 damage = 35,4
 getpower = 0,0
@@ -912,7 +912,7 @@ trigger1 = AnimElem = 10 || AnimElem = 22
 trigger2 = AnimElem = 34 || AnimElem = 46
 trigger3 = AnimElem = 58
 id = 6200
-animtype =  Heavy
+animtype =  Hard
 attr = S, HA
 damage = 35,4
 getpower = 0,0
@@ -955,7 +955,7 @@ kill = 0
 type = HitDef
 trigger1 = AnimElem = 70
 id = 6205
-animtype =  Heavy
+animtype =  Hard
 attr = S, HA
 damage = 35,4
 getpower = 0,0

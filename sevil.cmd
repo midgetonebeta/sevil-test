@@ -930,14 +930,18 @@ trigger2 = hitdefattr = SC, NA, SA
 trigger2 = movecontact
 trigger3 = stateno = 100
 trigger3 = time >= 4
-trigger3 = stateno = 105
-trigger3 = time >= 4
-trigger4 = stateno = 200
-trigger5 = stateno = 210
-trigger6 = stateno = 230
-trigger7 = stateno = 250
-trigger8 = statetype != A
-trigger8 = Var(56) = 1
+trigger4 = stateno = 105
+trigger4 = time >= 4
+trigger5 = stateno = 200
+trigger5 = movecontact
+trigger6 = stateno = 210
+trigger6 = movecontact
+trigger7 = stateno = 230
+trigger7 = movecontact
+trigger8 = stateno = 250
+trigger8 = movecontact
+trigger9 = statetype != A
+trigger9 = Var(56) = 1
 
 ;----------------------------________________-------------------------------
 ;---------------------------|                |------------------------------

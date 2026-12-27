@@ -1920,7 +1920,7 @@ attr = S, NA
 damage = floor(65/(1+(Var(32)/5.0))),7
 getpower = 22,5
 givepower = 22,7
-animtype =Heavy
+animtype =Hard
 guardflag = M
 hitflag = MAF
 priority = 4, Hit
@@ -2035,7 +2035,7 @@ attr = S, NA
 damage = floor(60/(1+(Var(32)/5.0))),6
 getpower = 20,5
 givepower = 20,7
-animtype =Heavy
+animtype =Hard
 guardflag = M
 hitflag = MAF
 priority = 4, Hit
@@ -2151,7 +2151,7 @@ numhits = 2
 damage = floor(70/(1+(Var(32)/5.0))),7
 getpower = 23,5
 givepower = 23,8
-animtype = Heavy
+animtype = Hard
 guardflag = H
 hitflag = MAF
 priority = 4, Hit
@@ -2509,7 +2509,7 @@ x = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-animtype  = Heavy
+animtype  = Hard
 damage = floor(70/(1+(Var(32)/5.0))),7
 getpower = 23,5
 givepower = 23,8
@@ -2582,7 +2582,7 @@ attr = S, NA
 damage = floor(30/(1+(Var(32)/5.0))),3
 getpower = 10,2
 givepower = 10,3
-animtype = Heavy
+animtype = Hard
 priority = 5, Hit
 guardflag = MA
 pausetime = 12,12
@@ -2608,7 +2608,7 @@ attr = S, NA
 damage = floor(45/(1+(Var(32)/5.0))),5
 getpower = 15,3
 givepower = 15,5
-animtype = Heavy
+animtype = Hard
 priority = 5, Hit
 guardflag = MA
 pausetime = 12,12
@@ -2649,7 +2649,7 @@ ignorehitpause = 1
 
 [State 250, 2.3]
 type = MoveHitReset
-trigger1 = AnimElem = 2, = [1,4]
+trigger1 = AnimElemTime(2) = [1,4]
 
 [State 250, 3]
 type = PlaySnd
@@ -2992,7 +2992,7 @@ attr = C, NA
 damage = floor(60/(1+(Var(32)/5.0))),6
 getpower = 20,5
 givepower = 20,7
-animtype  = Heavy
+animtype  = Hard
 hitflag = MAF
 guardflag = MA
 priority = 4, Hit
@@ -3121,7 +3121,7 @@ numhits = 2
 damage = floor(70/(1+(Var(32)/5.0))),7
 getpower = 23,5
 givepower = 23,8
-animtype = Heavy
+animtype = Hard
 guardflag = H
 hitflag = MAF
 priority = 4, Hit
@@ -3426,7 +3426,7 @@ attr = C, NA
 damage = floor(70/(1+(Var(32)/5.0))),7
 getpower = 23,5
 givepower = 23,8
-animtype  = Heavy
+animtype  = Hard
 air.animtype = Back
 hitflag = M
 priority = 4, Hit
@@ -3445,7 +3445,7 @@ air.velocity = -1,-4
 air.type = Low
 down.velocity = -4,-4
 down.bounce = 1
-fall.animtype = Heavy
+fall.animtype = Hard
 fall = 1
 fall.recover = 0
 air.fall = 1
@@ -3928,7 +3928,7 @@ attr = A, NA
 damage = floor(60/(1+(Var(32)/5.0))),6
 getpower = 20,5
 givepower = 20,7
-animtype = Heavy
+animtype = Hard
 hitflag = MAF
 guardflag = HA
 priority = 4, Hit
@@ -4049,7 +4049,7 @@ numhits = 2
 damage = floor(70/(1+(Var(32)/5.0))),7
 getpower = 23,5
 givepower = 23,8
-animtype = Heavy
+animtype = Hard
 hitflag = MAF
 guardflag = HA
 priority = 4, Hit
@@ -4396,7 +4396,7 @@ attr = A, NA
 damage = floor(66/(1+(Var(32)/5.0))),7
 getpower = 22,5
 givepower = 22,7
-animtype = Heavy
+animtype = Hard
 guardflag = HA
 hitflag = MAF
 priority = 4, Hit
@@ -4471,7 +4471,7 @@ attr = A, NA
 damage = floor(70/(1+(Var(32)/5.0))),7
 getpower = 23,5
 givepower = 23,8
-animtype = Heavy
+animtype = Hard
 guardflag = HA
 hitflag = MAF
 priority = 4, Hit
@@ -5090,7 +5090,7 @@ juggle = 0
 poweradd = 10
 ctrl = 0
 Anim = 750
-velset = 0,0,0
+velset = 0,0
 
 [State 750, 1.1]
 type = PlaySnd
@@ -5174,25 +5174,25 @@ Time = 1
 [State 751, 8]
 type = VelSet
 trigger1 = Time = 45
-trigger2 = FrontEdgeDist = 10
+trigger2 = FrontEdgeDist <= 10
 x = 0
 
 [State 751, 9]
 type = Turn
 triggerall = Anim = 752
 trigger1 = Time = 45
-trigger2 = FrontEdgeDist = 10
+trigger2 = FrontEdgeDist <= 10
 
 [State 751, 10]
 type = ChangeState
 trigger1 = Time = 45
-trigger2 = FrontEdgeDist = 10
+trigger2 = FrontEdgeDist <= 10
 value = 760
 ctrl = 0
 
 [State 751, 11]
 type = ChangeState
-trigger1 = BackEdgedist = 0
+trigger1 = BackEdgedist <= 0
 trigger1 = Time > 4
 value = 760
 ctrl = 0
@@ -5208,7 +5208,7 @@ juggle = 0
 poweradd = 10
 ctrl = 0
 Anim = 750
-velset = 0,0,0
+velset = 0,0
 
 [State 755, 1.1]
 type = PlaySnd
@@ -5291,25 +5291,25 @@ Time = 1
 [State 756, 8]
 type = VelSet
 trigger1 = Time = 25
-trigger2 = FrontEdgeDist = 10
+trigger2 = FrontEdgeDist <= 10
 x = 0
 
 [State 756, 9]
 type = Turn
 triggerall = Anim = 752
 trigger1 = Time = 25
-trigger2 = FrontEdgeDist = 10
+trigger2 = FrontEdgeDist <= 10
 
 [State 756, 10]
 type = ChangeState
 trigger1 = Time = 25
-trigger2 = FrontEdgeDist = 10
+trigger2 = FrontEdgeDist <= 10
 value = 760
 ctrl = 0
 
 [State 756, 11]
 type = ChangeState
-trigger1 = BackEdgedist = 0
+trigger1 = BackEdgedist <= 0
 trigger1 = Time > 4
 value = 760
 ctrl = 0
@@ -5393,7 +5393,7 @@ juggle = 0
 poweradd = 10
 ctrl = 0
 Anim = 750
-velset = 0,0,0
+velset = 0,0
 
 [State 770, 1.1]
 type = PlaySnd
@@ -5476,25 +5476,25 @@ Time = 1
 [State 771, 8]
 type = VelSet
 trigger1 = Time = 45
-trigger2 = FrontEdgeDist = 10
+trigger2 = FrontEdgeDist <= 10
 x = 0
 
 [State 771, 9]
 type = Turn
 triggerall = Anim = 752
 trigger1 = Time = 45
-trigger2 = FrontEdgeDist = 10
+trigger2 = FrontEdgeDist <= 10
 
 [State 771, 10]
 type = ChangeState
 trigger1 = Time = 45
-trigger2 = FrontEdgeDist = 10
+trigger2 = FrontEdgeDist <= 10
 value = 760
 ctrl = 0
 
 [State 771, 11]
 type = ChangeState
-trigger1 = BackEdgedist = 0
+trigger1 = BackEdgedist <= 0
 trigger1 = Time > 4
 value = 760
 ctrl = 0
@@ -5510,7 +5510,7 @@ juggle = 0
 poweradd = 10
 ctrl = 0
 Anim = 750
-velset = 0,0,0
+velset = 0,0
 
 [State 775, 1.1]
 type = PlaySnd
@@ -5593,25 +5593,25 @@ Time = 1
 [State 776, 8]
 type = VelSet
 trigger1 = Time = 25
-trigger2 = FrontEdgeDist = 10
+trigger2 = FrontEdgeDist <= 10
 x = 0
 
 [State 776, 9]
 type = Turn
 triggerall = Anim = 752
 trigger1 = Time = 25
-trigger2 = FrontEdgeDist = 10
+trigger2 = FrontEdgeDist <= 10
 
 [State 776, 10]
 type = ChangeState
 trigger1 = Time = 25
-trigger2 = FrontEdgeDist = 10
+trigger2 = FrontEdgeDist <= 10
 value = 760
 ctrl = 0
 
 [State 776, 11]
 type = ChangeState
-trigger1 = BackEdgedist = 0
+trigger1 = BackEdgedist <= 0
 trigger1 = Time > 4
 value = 760
 ctrl = 0
@@ -6243,7 +6243,7 @@ pos = -10,-125
 
 [State 825, 7.2]
 type = TargetBind
-trigger1 = AnimElem = 2, [0,4]
+trigger1 = AnimElemTime(2) = [0,4]
 pos = 95,-36
 
 [State 825, 7.3]
@@ -6650,7 +6650,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, SA
-animtype  = Heavy
+animtype  = Hard
 damage = 140,14
 getpower = 0,0
 givepower = 47,0
@@ -7927,7 +7927,7 @@ sprpriority = 2
 type = HitDef
 trigger1 = Time = 0
 attr = S, SA
-animtype  = Heavy
+animtype  = Hard
 guardflag = MA
 hitflag = MAF
 priority = 7, Hit
@@ -8167,6 +8167,7 @@ value = 1
 [State -2, 1]
 type = VelSet
 triggerall = Var(14) = 1
+triggerall = MoveType != H
 trigger1 = Stateno = [600,650]
 trigger2 = Stateno = [820,825]
 trigger3 = command = "psycho_flying"
@@ -8677,8 +8678,8 @@ triggerall = (StateType = A) && (StateType != L)
 triggerall = P2Life != 0
 trigger1 = StateNo = [154,155]
 trigger1 = Time >= 5
-trggier2 = P2MoveType = A
-trggier2 = Time > 2 
+trigger2 = P2MoveType = A
+trigger2 = Time > 2 
 value = 720
 
 ;-------------------------------------------------------------------------
@@ -10328,6 +10329,7 @@ trigger1 = Var(14) = 1 && Var(15) = 900
 trigger2 = command = "psycho_flying"
 trigger3 = RoundState = 3 
 trigger4 = StateType != A
+trigger5 = MoveType = H
 v = 13
 value = 0
 
@@ -10337,6 +10339,7 @@ trigger1 = Var(14) = 1 && Var(15) = 900
 trigger2 = command = "psycho_flying"
 trigger3 = RoundState = 3 
 trigger4 = StateType != A
+trigger5 = MoveType = H
 v = 14
 value = 0
 

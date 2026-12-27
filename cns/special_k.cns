@@ -84,7 +84,7 @@ y = .25
 type = HitDef
 trigger1 = AnimElem = 4
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 damage = floor(35/(1+(Var(32)/5.0))),4
 getpower = 12,3
 givepower = 12,4
@@ -111,7 +111,7 @@ envshake.ampl = 3
 type = HitDef
 trigger1 = AnimElem = 5
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 damage = floor(45/(1+(Var(32)/5.0))),5
 getpower = 15,3
 givepower = 15,5
@@ -248,7 +248,7 @@ y = .35
 type = HitDef
 trigger1 = AnimElem = 4
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 damage = floor(40/(1+(Var(32)/5.0))),4
 getpower = 13,3
 givepower = 13,4
@@ -275,7 +275,7 @@ envshake.ampl = 5
 type = HitDef
 trigger1 = AnimElem = 5
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 damage = floor(50/(1+(Var(32)/5.0))),5
 getpower = 17,4
 givepower = 17,6
@@ -391,7 +391,7 @@ y = .45
 type = HitDef
 trigger1 = AnimElem = 4
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 damage = floor(45/(1+(Var(32)/5.0))),5
 getpower = 15,3
 givepower = 15,5
@@ -418,7 +418,7 @@ envshake.ampl = 7
 type = HitDef
 trigger1 = AnimElem = 5
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 damage = floor(55/(1+(Var(32)/5.0))),6
 getpower = 18,4
 givepower = 18,6
@@ -531,7 +531,7 @@ y = .25
 type = HitDef
 trigger1 = AnimElem = 4
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 damage = floor(35/(1+(Var(32)/5.0))),4
 getpower = 12,3
 givepower = 12,4
@@ -558,7 +558,7 @@ envshake.ampl = 3
 type = HitDef
 trigger1 = AnimElem = 5
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 damage = floor(45/(1+(Var(32)/5.0))),5
 getpower = 15,3
 givepower = 15,5
@@ -657,7 +657,7 @@ y = .35
 type = HitDef
 trigger1 = AnimElem = 4
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 damage = floor(40/(1+(Var(32)/5.0))),4
 getpower = 13,3
 givepower = 13,4
@@ -684,7 +684,7 @@ envshake.ampl = 5
 type = HitDef
 trigger1 = AnimElem = 5
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 damage = floor(50/(1+(Var(32)/5.0))),5
 getpower = 17,4
 givepower = 17,6
@@ -783,7 +783,7 @@ y = .45
 type = HitDef
 trigger1 = AnimElem = 4
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 damage = floor(45/(1+(Var(32)/5.0))),5
 getpower = 15,3
 givepower = 15,5
@@ -810,7 +810,7 @@ envshake.ampl = 7
 type = HitDef
 trigger1 = AnimElem = 5
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 damage = floor(55/(1+(Var(32)/5.0))),6
 getpower = 18,4
 givepower = 18,6
@@ -919,7 +919,7 @@ y = 0.47
 type = HitDef
 trigger1 = AnimElem = 5
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 air.animtype = Back
 damage = floor(35/(1+(Var(32)/5.0))),4
 getpower = 13,3
@@ -1070,7 +1070,7 @@ attr = A, SA
 damage = floor(45/(1+(Var(32)/5.0))),5
 getpower = 15,3
 givepower = 15,5
-animtype = Heavy
+animtype = Hard
 hitflag = MA
 guardflag = H
 priority = 5, Hit
@@ -1230,7 +1230,7 @@ y = 0.47
 type = HitDef
 trigger1 = AnimElem = 5
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 air.animtype = Back
 damage = floor(40/(1+(Var(32)/5.0))),4
 getpower = 13,3
@@ -1381,7 +1381,7 @@ attr = A, SA
 damage = floor(50/(1+(Var(32)/5.0))),5
 getpower = 17,4
 givepower = 17,6
-animtype = Heavy
+animtype = Hard
 hitflag = MA
 guardflag = H
 priority = 5, Hit
@@ -1541,7 +1541,7 @@ y = 0.47
 type = HitDef
 trigger1 = AnimElem = 5
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 air.animtype = Back
 damage = floor(45/(1+(Var(32)/5.0))),5
 getpower = 15,3
@@ -1692,7 +1692,7 @@ attr = A, SA
 damage = floor(55/(1+(Var(32)/5.0))),6
 getpower = 18,4
 givepower = 18,6
-animtype = Heavy
+animtype = Hard
 hitflag = MA
 guardflag = H
 priority = 5, Hit
@@ -1864,7 +1864,7 @@ attr = A, SA
 damage = floor(45/(1+(Var(32)/5.0))),5
 getpower = 15,3
 givepower = 15,5
-animtype = Heavy
+animtype = Hard
 hitflag = MAF
 guardflag = HA
 priority = 5, Hit
@@ -1972,7 +1972,7 @@ attr = A, SA
 damage = floor(50/(1+(Var(32)/5.0))),5
 getpower = 17,4
 givepower = 17,6
-animtype = Heavy
+animtype = Hard
 hitflag = MAF
 guardflag = HA
 priority = 5, Hit
@@ -2080,7 +2080,7 @@ attr = A, SA
 damage = floor(55/(1+(Var(32)/5.0))),5
 getpower = 18,4
 givepower = 18,6
-animtype = Heavy
+animtype = Hard
 hitflag = MAF
 guardflag = HA
 priority = 5, Hit
@@ -2197,7 +2197,7 @@ x = 1
 type = HitDef
 trigger1 = AnimElem = 3
 attr = A, HA
-animtype  = heavy
+animtype  = Hard
 damage = floor(70/(1+(Var(32)/5.0))),7
 getpower = 23,5
 givepower = 23,8
@@ -2293,7 +2293,7 @@ type = HitDef
 trigger1 = AnimElem = 3
 trigger2 = AnimElem = 4, = 0
 attr = A, HA
-animtype  = heavy
+animtype  = Hard
 damage = floor(45/(1+(Var(32)/5.0))),5
 getpower = 15,4
 givepower = 15,5
@@ -2390,7 +2390,7 @@ trigger1 = AnimElem = 3
 trigger2 = AnimElem = 4, = 0
 trigger3 = AnimElem = 4, = 4
 attr = A, HA
-animtype  = heavy
+animtype  = Hard
 damage = floor(35/(1+(Var(32)/5.0))),4
 getpower = 12,3
 givepower = 12,4
@@ -2503,7 +2503,7 @@ y = 0
 type = HitDef
 trigger1 = AnimElem = 3
 attr = A, SA
-animtype  = heavy
+animtype  = Hard
 damage = floor(70/(1+(Var(32)/5.0))),7
 getpower = 23,5
 givepower = 23,8
@@ -2594,7 +2594,7 @@ type = HitDef
 trigger1 = AnimElem = 3
 trigger2 = AnimElem = 4, = 0
 attr = A, HA
-animtype  = heavy
+animtype  = Hard
 damage = floor(45/(1+(Var(32)/5.0))),5
 getpower = 15,4
 givepower = 15,5
@@ -2686,7 +2686,7 @@ trigger1 = AnimElem = 3
 trigger2 = AnimElem = 4, = 0
 trigger3 = AnimElem = 4, = 4
 attr = A, HA
-animtype  = heavy
+animtype  = Hard
 damage = floor(35/(1+(Var(32)/5.0))),4
 getpower = 12,3
 givepower = 12,4
@@ -2979,7 +2979,7 @@ sprpriority = 8
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, SA
-animtype  = Heavy
+animtype  = Hard
 damage = 80,8
 getpower = 26,6
 givepower = 26,8
@@ -3214,7 +3214,7 @@ envshake.ampl = 5
 type = HitDef
 trigger1 = AnimElem = 6
 attr = S, SA
-animtype  = Heavy
+animtype  = Hard
 damage = 70,7
 getpower = 23,5
 givepower = 23,8
@@ -3453,7 +3453,7 @@ attr = S, SA
 damage = 40,4
 getpower = 13,3
 givepower = 13,4
-animtype = Heavy
+animtype = Hard
 priority = 5, Hit
 guardflag = MA
 pausetime = 5,12
@@ -3474,7 +3474,7 @@ envshake.ampl = 5
 type = HitDef
 trigger1 = AnimElem = 10
 attr = S, SA
-animtype  = Heavy
+animtype  = Hard
 damage = 60,6
 getpower = 20,5
 givepower = 20,7
@@ -3747,7 +3747,7 @@ attr = S, SA
 damage = 80,8
 getpower = 26,6
 givepower = 26,8
-animtype = Heavy
+animtype = Hard
 guardflag = HA
 hitflag = MAF
 priority = 4, Hit
@@ -4034,7 +4034,7 @@ attr = S, SA
 damage = 100,10
 getpower = 38,8
 givepower = 38,12
-animtype = Heavy
+animtype = Hard
 guardflag = HA
 hitflag = MAF
 priority = 4, Hit
@@ -4301,7 +4301,7 @@ attr = S, SA
 damage = 120,12
 getpower = 48,8
 givepower = 48,16
-animtype = Heavy
+animtype = Hard
 guardflag = HA
 hitflag = MAF
 priority = 4, Hit
