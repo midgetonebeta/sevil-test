@@ -1,0 +1,48 @@
+;===========================================================================
+;========================_____________________________======================
+;========================|                           |======================
+;========================| STREET FIGHTER - SPEC OPS |======================
+;========================|                           |======================
+;========================|        SEVIL NAHTE        |======================
+;========================|___________________________|======================
+;===========================================================================
+;===========================================================================
+
+[Info]                                                 
+name		=	"Sevil Nahte"
+displayname	=	"Sevil Nahte"
+versiondate	=	00,00,2001
+mugenversion	=	06,27,2000
+author		=	"Ethan Lives"
+pal.defaults	=	1,5,6,8,9,10,11,2,4,7,12,3
+
+
+[Files]                                                
+cmd		=	sevil.cmd
+cns		=	cns/basic.cns
+st		=	cns/basic.cns		; Basic Moves
+st1		=	cns/special_p.cns	; Special Moves with Punch
+st2		=	cns/special_k.cns	; Special Moves with Kick
+st3		=	cns/super_p.cns		; Super Moves with Punch
+st4		=	cns/super_k.cns		; Super Moves with Kick
+st5		=	cns/hyper.cns		; Hyper Moves
+stcommon	=	common1.cns
+sprite		=	sevil.sff
+anim		=	sevil.air
+sound		=	sevil.snd
+pal1		=	act/sevil_01.act		; Blue/Yellow/Brown Clothers
+pal2		=	act/sevil_02.act		; Black/Gray Clothers
+pal3		=	act/sevil_03.act		; Dark Clothers
+pal4		=	act/sevil_04.act		; Purple/Black Clothers
+pal5		=	act/sevil_05.act		; Red/Silver/Green Clothers
+pal6		=	act/sevil_06.act		; White/Red Clothers
+pal7		=	act/sevil_07.act		; Yellow/Green Clothers
+pal8		=	act/sevil_08.act		; Black/Blue Clothers
+pal9		=	act/sevil_09.act		; Orange/Bronze Clothers
+pal10		=	act/sevil_10.act		; Green/Red Clothers
+pal11		=	act/sevil_11.act		; Brown/Gray Clothers
+pal12		=	act/sevil_12.act		; Golden/Silver Clothers
+
+[Arcade]
+intro.storyboard=
+ending.storyboard=

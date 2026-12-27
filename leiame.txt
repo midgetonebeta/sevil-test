@@ -1,0 +1,237 @@
+===========================================================================================
+================================_____________________________==============================
+================================|                           |==============================
+================================| STREET FIGHTER - SPEC OPS |==============================
+================================|                           |==============================
+================================|        SEVIL NAHTE        |==============================
+================================|___________________________|==============================
+===========================================================================================
+===========================================================================================
+
+Por Ethan Lives
+
+-------------------------------------------------------------------------------------------
+
+Versão 0.980 - 18/10/2004
+
+Atualizações:
+
+> Adicionado agarrão Knee Destroyer;
+> Arrumados diversos outros bugs.
+
+O que falta:
+
+> Corrigir alguns possíveis bugs;
+> Elaborar a história do personagem.
+
+-------------------------------------------------------------------------------------------
+
+Versão 0.970 - 25/09/2004
+
+Atualizações:
+
+> Atualizado para versão Winmugen;
+> Implementada nova Inteligência Artificial;
+> Adicionado sprites de BG Hyper Combo padrão MVC;
+> Arrumados diversos outros bugs.
+
+-------------------------------------------------------------------------------------------
+
+Versão 0.940 - 08/02/2004
+
+Atualizações:
+
+> Adicionado super move Psycho Drive Recharge;
+> Adicionado super ataque Air Heartbreaker Despair;
+> Adicionado ataque especial Somersault Special Kick;
+> Adicionado contra-ataque especial Illusion Strike;
+> Arrumados diversos outros bugs.
+
+-------------------------------------------------------------------------------------------
+
+Versão 0.930 - 01/02/2004
+
+Atualizações:
+
+> Modificado o super ataque Furious Shadaloo's Rage com mais ataques e efeitos;
+> Corrigido os supers ataques Emperor Ravage e Extreme Psycho Storm.
+
+-------------------------------------------------------------------------------------------
+
+Versão 0.910 - 16/01/2004
+
+> Versão Pré-Release.
+
+-------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------
+
+                        		 Movelist
+
+-------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------
+
+
+------------------------------------___________________------------------------------------
+-----------------------------------|                   |-----------------------------------
+-----------------------------------|  	Basic Moves    |-----------------------------------
+-----------------------------------|___________________|-----------------------------------
+
+Far/Near Shadow Warp:			f + PPP/KKK
+
+Far/Near Shadow Warp:			b + PPP/KKK
+
+Far/Near Upward Shadow Warp:		Charge u, after f/b + PPP/KKK
+
+Far/Near Downward Shadow Warp:		Charge d, after f/b + PPP/KKK		(in air)
+
+Guard Push: 				PP/KK 					(while blocking)
+
+Alpha Counter (Standing Palm Thrust):	b, db, b + P 				(while blocking - Power 1000)
+
+Alpha Counter (Shadow Warp):		b, db, b + K 				(while blocking - Power 1000)
+
+Foward Recovery Shadow Warp:		b, db, b + P 				(when knocked down)
+
+Backward Recovery Shadow Warp:		b, db, b + K 				(when knocked down)
+
+Psycho Drive Recharge:			d, db, b + PP
+
+Psycho Flying:				d, db, b + KK
+
+------------------------------------___________________------------------------------------
+-----------------------------------|                   |-----------------------------------
+-----------------------------------|      Throws       |-----------------------------------
+-----------------------------------|___________________|-----------------------------------
+
+
+Deadly Throw:				b/f + PP
+
+Psycho Fall:				b/f + PP 				(in air)
+
+Knee Destroyer:				b/f + KK
+
+------------------------------------___________________------------------------------------
+-----------------------------------|                   |-----------------------------------
+-----------------------------------|   Special Moves   |-----------------------------------
+-----------------------------------|___________________|-----------------------------------
+
+Standing Psycho Flash:			f + HP
+
+Crouching Psycho Flash:			f + HP
+
+Jumping Psycho Flash:			f + HP
+
+-------------------------------------------------------------------------------------------
+------------------------------------___________________------------------------------------
+-----------------------------------|                   |-----------------------------------
+-----------------------------------|  Special Attacks  |-----------------------------------
+-----------------------------------|___________________|-----------------------------------
+
+
+Psycho Shot: 				d, df, f + P
+
+Air Psycho Shot:			d, df, f + P 				(in air)
+
+Psycho Barrier:				f, d, df + P
+
+Air Psycho Barrier:			f, d, df + P 				(in air)
+
+Psycho Crusher:				b, db, d, df, f + P
+
+Air Psycho Crusher:			b, db, d, df, f + P 			(in air)
+
+Darkness Smasher:			d, db, b + P
+
+Somersault Skull Diver:			b, d, db + P
+
+Air Somersault Skull Diver:		b, d, db + P 				(in air)
+
+Psycho Field:				f, df, d, db, b + P	
+
+Double Knee Press:			b, db, d, df, f + K 			
+
+Air Double Knee Press:			b, db, d, df, f + K 			(in air)
+
+Death Slash: 				f, d, df + K
+
+Air Death Slash: 			f, d, df + K				(in air)
+
+Possession Touch:			d, df, f + K
+
+Head Press:				b, d, db + K
+
+Classic Somersault Skull Diver:		P				(until Head Press)
+
+Somersault Special Kick:		K				(until Head Press)
+
+Illusion Strike:			d, db, b + K
+
+------------------------------------___________________------------------------------------
+-----------------------------------|                   |-----------------------------------
+-----------------------------------|Super/Hyper Attacks|-----------------------------------
+-----------------------------------|___________________|-----------------------------------
+
+-------------------------------------------------------------------------------------------
+
+---------------------------------|  Level 1 - Power 1000 |---------------------------------
+
+Heartbreaker Despair:			b, db, d, df, f + PP 			
+
+Air Heartbreaker Despair:		b, db, d, df, f + PP			(in air)
+
+Devastator Psycho Explosion:		f, df, f, db, b + PP	
+
+Scissor Kick Nightmare:			b, db, d, df, f + KK
+
+Extreme Psycho Storm:			d, df, f + KK
+
+Genocide Sky Slash:			d, df, f + KK				(in air)
+
+---------------------------------|  Level 2 - Power 2000 |---------------------------------
+
+Furious Shadaloo's Rage:		d, df, f, d, df, f + P
+
+Emperor Ravage:				d, db, b, d, db, b + P
+
+Hellfire Execution:			d, df, f, d, df, f + K
+
+Heaven to Hell Strike:			d, df, f, d, df, f + K			(in air)
+
+Deadly Judgement Press:			d, db, b, d, db, b + K
+
+---------------------------------|  Level 3 - Power 3000 |---------------------------------
+
+Apocalypse Psycho Vortex:		d, d, d + PPP
+
+Supreme Psycho Crusher:			b, f, b, f + PPP
+
+Demonic Spirit Flash:			LP, LP, f, LK, HP
+
+------------------------------------___________________------------------------------------
+-----------------------------------|                   |-----------------------------------
+-----------------------------------|      Credits      |-----------------------------------
+-----------------------------------|___________________|-----------------------------------
+
+-------------------------------------------------------------------------------------------
+
+> Mystik Blaze/Soldats - por alguns sprites, códigos e sons;
+
+> Cyber Joker - por alguns sprites, códigos e sons;
+
+> Mambojambo - pelo sprite do Big Portrait.
+
+> Capcom 
+
+> SNK
+
+> Chris MacDonald - pelos ótimos FAQS
+
+> Kawaks
+
+> JASC Paint Photoshop 7.0
+
+> ZChardCAD
+
+> MCM
+
+> Paletero

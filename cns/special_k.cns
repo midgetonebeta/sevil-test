@@ -1,0 +1,4359 @@
+;===========================================================================
+;========================_____________________________======================
+;========================|                           |======================
+;========================| STREET FIGHTER - SPEC OPS |======================
+;========================|                           |======================
+;========================|        SEVIL NAHTE        |======================
+;========================|___________________________|======================
+;===========================================================================
+;===========================================================================
+
+;------------------------------________________-----------------------------
+;-----------------------------|                |----------------------------
+;-----------------------------|   List States  |----------------------------
+;-----------------------------|________________|----------------------------
+
+; [2000-2020]	- Double Knee Press
+; [2050-2070]	- Air Double Knee Press
+; [2100-2125]	- Head Press - Classic Somersault Skull Diver
+; [2152-2172]	- Head Press - Somersault Special Kick
+; [2200-2225]	- Death Slash
+; [2250-2271]	- Air Death Slash
+; [2300-2326]	- Illusion Strike
+; [2500-2525]	- Possession Touch
+
+;------------------------------________________-----------------------------
+;-----------------------------|                |----------------------------
+;-----------------------------| Special Attack |----------------------------
+;-----------------------------|________________|----------------------------
+
+;---------------------------------------------------------------------------
+;---------------------------- Double Knee Press ----------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Double Knee Press - Attack
+
+[Statedef 2000]
+type    = S
+movetype= A
+physics = S
+juggle  = 8
+poweradd= 40
+ctrl = 0
+anim = 2000
+sprpriority = 2
+
+[State 2000, 1]
+type = StateTypeSet
+trigger1 = AnimElem = 2
+statetype = A
+movetype = A
+physics = N
+
+[State 2000, 2]
+type = NotHitBy
+trigger1 = Time < 7
+value = SCA
+
+[State 2000, 3.1]
+type = PlaySnd
+trigger1 = animelem = 2
+value = 2000, 0
+channel = 0
+
+[State 2000, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+trigger2 = AnimElem = 4
+value = 2,2
+channel = 1
+
+[State 2000, 4.1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 5.5
+y = -2
+
+[State 2000, 4.2]
+type = VelAdd
+trigger1 = AnimElem = 2, > 0
+y = .25
+
+[State 2000, 5.1]
+type = HitDef
+trigger1 = AnimElem = 4
+attr = A, SA
+animtype  = heavy
+damage = floor(35/(1+(Var(32)/5.0))),4
+getpower = 12,3
+givepower = 12,4
+hitflag = MA 
+guardflag = HA
+pausetime = 11,13
+sparkno = S8003                   
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,5
+guardsound = s0,1
+ground.type = low
+ground.slidetime = 20
+ground.hittime  = 15
+ground.velocity = -4
+air.velocity = -3,-5
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 5
+envshake.ampl = 3
+
+[State 2000, 5.2]
+type = HitDef
+trigger1 = AnimElem = 5
+attr = A, SA
+animtype  = heavy
+damage = floor(45/(1+(Var(32)/5.0))),5
+getpower = 15,3
+givepower = 15,5
+hitflag = MA 
+guardflag = HA
+pausetime = 5,5
+sparkno = S8003                   
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,6
+guardsound = s0,1
+ground.type = low
+ground.slidetime = 20
+ground.hittime  = 15
+ground.velocity = -8,-3
+air.velocity = -6,-3
+air.fall = 1
+fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 10
+envshake.ampl = 5
+
+[State 2000, 6]
+type = Explod
+trigger1 = MoveHit
+anim = 8006
+postype = P2
+pos = -10,-60
+ownpal = 1
+sprpriority = 4 
+persistent = 0
+ignorehitpause = 1
+
+[State 2000, 7.1]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 2000, 7.2]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 2001
+id = 2001
+pos = 5,-5
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2000, 8]
+type = ChangeState
+trigger1 = AnimElem = 5, >= 0 && Pos Y >= 0
+value = 2005
+
+;---------------------------------------------------------------------------
+; All Double Knee Press - Landing
+
+[Statedef 2005]
+type = S
+movetype = A
+physics = S
+anim = 2005
+velset = 0,0
+
+[State 2005, 1]
+type = posset
+trigger1 = Time = 0
+y = 0
+
+[State 2005, 2]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Medium Double Knee Press - Attack
+
+[Statedef 2010]
+type    = S
+movetype= A
+physics = S
+juggle  = 8
+poweradd= 45
+ctrl = 0
+anim = 2000
+sprpriority = 2
+
+[State 2010, 1]
+type = StateTypeSet
+trigger1 = AnimElem = 2
+statetype = A
+movetype = A
+physics = N
+
+[State 2010, 2]
+type = NotHitBy
+trigger1 = Time < 7
+value = SCA
+
+[State 2010, 3.1]
+type = PlaySnd
+trigger1 = animelem = 2
+value = 2000, 0
+channel = 0
+
+[State 2010, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+trigger2 = AnimElem = 4
+value = 2,2
+channel = 1
+
+[State 2010, 4.1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 7.5
+y = -2.5
+
+[State 2010, 4.2]
+type = VelAdd
+trigger1 = AnimElem = 2, > 0
+y = .35
+
+[State 2010, 5.1]
+type = HitDef
+trigger1 = AnimElem = 4
+attr = A, SA
+animtype  = heavy
+damage = floor(40/(1+(Var(32)/5.0))),4
+getpower = 13,3
+givepower = 13,4
+hitflag = MA 
+guardflag = HA
+pausetime = 11,13
+sparkno = S8003                   
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,5
+guardsound = s0,1
+ground.type = low
+ground.slidetime = 20
+ground.hittime  = 15
+ground.velocity = -4
+air.velocity = -3,-5
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 10
+envshake.ampl = 5
+
+[State 2010, 5.2]
+type = HitDef
+trigger1 = AnimElem = 5
+attr = A, SA
+animtype  = heavy
+damage = floor(50/(1+(Var(32)/5.0))),5
+getpower = 17,4
+givepower = 17,6
+hitflag = MA 
+guardflag = HA
+pausetime = 5,5
+sparkno = S8003                   
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,6
+guardsound = s0,1
+ground.type = low
+ground.slidetime = 20
+ground.hittime  = 15
+ground.velocity = -8,-3
+air.velocity = -6,-3
+air.fall = 1
+fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 15
+envshake.ampl = 7
+
+[State 2010, 6]
+type = Explod
+trigger1 = MoveHit
+anim = 8006
+postype = P2
+pos = -10,-60
+ownpal = 1
+sprpriority = 4 
+persistent = 0
+ignorehitpause = 1
+
+[State 2010, 7.1]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 2010, 7.2]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 2001
+id = 2001
+pos = 5,-5
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2010, 8]
+type = ChangeState
+trigger1 = AnimElem = 5, >= 0 && Pos Y >= 0
+value = 2005
+
+;---------------------------------------------------------------------------
+; Heavy Double Knee Press - Attack
+
+[Statedef 2020]
+type    = S
+movetype= A
+physics = S
+juggle  = 8
+poweradd= 50
+ctrl = 0
+anim = 2000
+sprpriority = 2
+
+[State 2020, 1]
+type = StateTypeSet
+trigger1 = AnimElem = 2
+statetype = A
+movetype = A
+physics = N
+
+[State 2020, 2]
+type = NotHitBy
+trigger1 = Time < 7
+value = SCA
+
+[State 2020, 3.1]
+type = PlaySnd
+trigger1 = animelem = 2
+value = 2000, 0
+channel = 0
+
+[State 2020, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+trigger2 = AnimElem = 4
+value = 2,2
+channel = 1
+
+[State 2020, 4.1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 9.5
+y = -3
+
+[State 2020, 4.2]
+type = VelAdd
+trigger1 = AnimElem = 2, > 0
+y = .45
+
+[State 2020, 5.1]
+type = HitDef
+trigger1 = AnimElem = 4
+attr = A, SA
+animtype  = heavy
+damage = floor(45/(1+(Var(32)/5.0))),5
+getpower = 15,3
+givepower = 15,5
+hitflag = MA 
+guardflag = HA
+pausetime = 11,13
+sparkno = S8003                   
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,5
+guardsound = s0,1
+ground.type = low
+ground.slidetime = 20
+ground.hittime  = 15
+ground.velocity = -4
+air.velocity = -3,-5
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 15
+envshake.ampl = 7
+
+[State 2020, 5.2]
+type = HitDef
+trigger1 = AnimElem = 5
+attr = A, SA
+animtype  = heavy
+damage = floor(55/(1+(Var(32)/5.0))),6
+getpower = 18,4
+givepower = 18,6
+hitflag = MA 
+guardflag = HA
+pausetime = 5,5
+sparkno = S8003                   
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,6
+guardsound = s0,1
+ground.type = low
+ground.slidetime = 20
+ground.hittime  = 15
+ground.velocity = -8,-3
+air.velocity = -6,-3
+air.fall = 1
+fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 20
+envshake.ampl = 10
+
+[State 2020, 6]
+type = Explod
+trigger1 = MoveHit
+anim = 8006
+postype = P2
+pos = -10,-60
+ownpal = 1
+sprpriority = 4 
+persistent = 0
+ignorehitpause = 1
+
+[State 2020, 7.1]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 2020, 7.2]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 2001
+id = 2001
+pos = 5,-5
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2020, 8]
+type = ChangeState
+trigger1 = AnimElem = 5, >= 0 && Pos Y >= 0
+value = 2005
+
+;---------------------------------------------------------------------------
+;-------------------------- Air Double Knee Press --------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Air Double Knee Press - Attack
+
+[Statedef 2050]
+type    = A
+movetype= A
+physics = N
+juggle  = 8
+poweradd= 40
+ctrl = 0
+anim = 2050
+sprpriority = 2
+
+[State 2050, 1]
+type = NotHitBy
+trigger1 = Time < 7
+value = SCA
+
+[State 2050, 2.1]
+type = PlaySnd
+trigger1 = animelem = 2
+value = 2000, 0
+channel = 0
+
+[State 2050, 2.2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+trigger2 = AnimElem = 4
+value = 2,2
+channel = 1
+
+[State 2050, 3.1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 5.5
+y = -2
+
+[State 2050, 3.2]
+type = VelAdd
+trigger1 = AnimElem = 2, > 0
+y = .25
+
+[State 2050, 4.1]
+type = HitDef
+trigger1 = AnimElem = 4
+attr = A, SA
+animtype  = heavy
+damage = floor(35/(1+(Var(32)/5.0))),4
+getpower = 12,3
+givepower = 12,4
+hitflag = MA 
+guardflag = HA
+pausetime = 7,8
+sparkno = S8003                   
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,5
+guardsound = s0,1
+ground.type = low
+ground.slidetime = 20
+ground.hittime  = 15
+ground.velocity = -4
+air.velocity = -3,-3
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 5
+envshake.ampl = 3
+
+[State 2050, 4.2]
+type = HitDef
+trigger1 = AnimElem = 5
+attr = A, SA
+animtype  = heavy
+damage = floor(45/(1+(Var(32)/5.0))),5
+getpower = 15,3
+givepower = 15,5
+hitflag = MAF 
+guardflag = HA
+pausetime = 5,5
+sparkno = S8003                   
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,6
+guardsound = s0,1
+ground.type = low
+ground.slidetime = 20
+ground.hittime  = 15
+ground.velocity = -8,-3
+air.velocity = -6,-3
+air.fall = 1
+fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 10
+envshake.ampl = 5
+
+[State 2050, 5]
+type = Explod
+trigger1 = MoveHit
+anim = 8006
+postype = P2
+pos = -10,-60
+ownpal = 1
+sprpriority = 4 
+persistent = 0
+ignorehitpause = 1
+
+[State 2050, 6]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 2001
+id = 2001
+pos = 5,-5
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2050, 7]
+type = ChangeState
+trigger1 = AnimElem = 5, >= 0 && Pos Y >= 0
+value = 2005
+
+;---------------------------------------------------------------------------
+; Medium Air Double Knee Press - Attack
+
+[Statedef 2060]
+type    = A
+movetype= A
+physics = N
+juggle  = 8
+poweradd= 45
+ctrl = 0
+anim = 2050
+sprpriority = 2
+
+[State 2060, 1]
+type = NotHitBy
+trigger1 = Time < 7
+value = SCA
+
+[State 2060, 2.1]
+type = PlaySnd
+trigger1 = animelem = 2
+value = 2000, 0
+channel = 0
+
+[State 2060, 2.2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+trigger2 = AnimElem = 4
+value = 2,2
+channel = 1
+
+[State 2060, 3.1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 7.5
+y = -2.5
+
+[State 2060, 3.2]
+type = VelAdd
+trigger1 = AnimElem = 2, > 0
+y = .35
+
+[State 2060, 4.1]
+type = HitDef
+trigger1 = AnimElem = 4
+attr = A, SA
+animtype  = heavy
+damage = floor(40/(1+(Var(32)/5.0))),4
+getpower = 13,3
+givepower = 13,4
+hitflag = MA 
+guardflag = HA
+pausetime = 7,8
+sparkno = S8003                   
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,5
+guardsound = s0,1
+ground.type = low
+ground.slidetime = 20
+ground.hittime  = 15
+ground.velocity = -4
+air.velocity = -3,-3
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 10
+envshake.ampl = 5
+
+[State 2060, 4.2]
+type = HitDef
+trigger1 = AnimElem = 5
+attr = A, SA
+animtype  = heavy
+damage = floor(50/(1+(Var(32)/5.0))),5
+getpower = 17,4
+givepower = 17,6
+hitflag = MAF
+guardflag = HA
+pausetime = 5,5
+sparkno = S8003                   
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,6
+guardsound = s0,1
+ground.type = low
+ground.slidetime = 20
+ground.hittime  = 15
+ground.velocity = -8,-3
+air.velocity = -6,-3
+air.fall = 1
+fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 15
+envshake.ampl = 7
+
+[State 2060, 5]
+type = Explod
+trigger1 = MoveHit
+anim = 8006
+postype = P2
+pos = -10,-60
+ownpal = 1
+sprpriority = 4 
+persistent = 0
+ignorehitpause = 1
+
+[State 2060, 6]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 2001
+id = 2001
+pos = 5,-5
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2060, 7]
+type = ChangeState
+trigger1 = AnimElem = 5, >= 0 && Pos Y >= 0
+value = 2005
+
+;---------------------------------------------------------------------------
+; Heavy Air Double Knee Press - Attack
+
+[Statedef 2070]
+type    = A
+movetype= A
+physics = N
+juggle  = 8
+poweradd= 50
+ctrl = 0
+anim = 2050
+sprpriority = 2
+
+[State 2070, 1]
+type = NotHitBy
+trigger1 = Time < 7
+value = SCA
+
+[State 2070, 2.1]
+type = PlaySnd
+trigger1 = animelem = 2
+value = 2000, 0
+channel = 0
+
+[State 2070, 2.2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+trigger2 = AnimElem = 4
+value = 2,2
+channel = 1
+
+[State 2070, 3.1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 9.5
+y = -3
+
+[State 2070, 3.2]
+type = VelAdd
+trigger1 = AnimElem = 2, > 0
+y = .45
+
+[State 2070, 4.1]
+type = HitDef
+trigger1 = AnimElem = 4
+attr = A, SA
+animtype  = heavy
+damage = floor(45/(1+(Var(32)/5.0))),5
+getpower = 15,3
+givepower = 15,5
+hitflag = MA 
+guardflag = HA
+pausetime = 7,8
+sparkno = S8003                   
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,5
+guardsound = s0,1
+ground.type = low
+ground.slidetime = 20
+ground.hittime  = 15
+ground.velocity = -4
+air.velocity = -3,-3
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 15
+envshake.ampl = 7
+
+[State 2070, 4.2]
+type = HitDef
+trigger1 = AnimElem = 5
+attr = A, SA
+animtype  = heavy
+damage = floor(55/(1+(Var(32)/5.0))),6
+getpower = 18,4
+givepower = 18,6
+hitflag = MAF
+guardflag = HA
+pausetime = 5,5
+sparkno = S8003                   
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,6
+guardsound = s0,1
+ground.type = low
+ground.slidetime = 20
+ground.hittime  = 15
+ground.velocity = -8,-3
+air.velocity = -6,-3
+air.fall = 1
+fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 20
+envshake.ampl = 10
+
+[State 2070, 5]
+type = Explod
+trigger1 = MoveHit
+anim = 8006
+postype = P2
+pos = -10,-60
+ownpal = 1
+sprpriority = 4 
+persistent = 0
+ignorehitpause = 1
+
+[State 2070, 6]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 2001
+id = 2001
+pos = 5,-5
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2070, 7]
+type = ChangeState
+trigger1 = AnimElem = 5, >= 0 && Pos Y >= 0
+value = 2005
+
+;---------------------------------------------------------------------------
+;------------------------------- Head Press --------------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Head Press - Attack
+
+[Statedef 2100]
+type    = S
+movetype= A
+physics = S
+juggle  = 8
+poweradd = 18
+ctrl = 0
+anim = 2100
+sprpriority = 2
+
+[State 2100, 1]
+type = StateTypeSet
+trigger1 = AnimElem = 2
+statetype = A
+movetype = A
+physics = N
+
+[State 2100, 2]
+type = NotHitBy
+trigger1 = Time < 8
+value = SCA
+
+[State 2100, 3.1]
+type = PlaySnd
+trigger1 = animelem = 2
+value = 3, 0
+channel = 0
+
+[State 2100, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 2,2
+channel = 1
+
+[State 2100, 4.1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = (P2BodyDist X)/30
+y = -11
+
+[State 2100, 4.2]
+type = VelAdd
+trigger1 = AnimElem = 2, >= 0
+y = 0.47
+
+[State 2100, 5]
+type = HitDef
+trigger1 = AnimElem = 5
+attr = A, SA
+animtype  = heavy
+air.animtype = Back
+damage = floor(35/(1+(Var(32)/5.0))),4
+getpower = 13,3
+givepower = 13,4
+hitflag = MA 
+guardflag = H
+pausetime = 1,15
+sparkno = S8003                   
+sparkxy = 10,0
+guard.sparkno = S8007
+hitsound   = S1,5
+guardsound = s0,1
+ground.type = low
+ground.slidetime = 20
+ground.hittime  = 15
+ground.velocity = -10
+air.velocity = -5,-5
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 10
+envshake.ampl = -5
+
+[State 2100, 6]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 2100, 7]
+type = ChangeState
+trigger1 = MoveContact
+value = 2101
+
+[State 2100, 8]
+type = ChangeState
+trigger1 = AnimElem = 5, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; Light Head Press - End
+
+[Statedef 2101]
+type    = A
+movetype= A
+physics = N
+juggle  = 8
+poweradd= 22
+ctrl = 0
+anim = 2101
+velset = 0,0
+sprpriority = 2
+
+[State 2101, 1]
+type = PlaySnd
+trigger1 = Animelem = 2
+value = 183, 0
+channel = 0
+
+[State 2101, 2]
+type = PlayerPush
+trigger1 = Time = [0,25]
+value = 0
+
+[State 2101, 3.1]
+type = VelSet
+trigger1 = AnimElem = 3
+x = -1
+y = -9
+
+[State 2101, 3.2]
+type = VelAdd
+trigger1 = AnimElem = 3, >= 0
+y = 0.47
+
+[State 2101, 4.1]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "x" || command = "hold_x"
+value = 2102
+
+[State 2101, 4.2]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "y" || command = "hold_y"
+value = 2112
+
+[State 2101, 4.3]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "z" || command = "hold_z"
+value = 2122
+
+[State 2101, 5.1]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "a" || command = "hold_a"
+value = 2152
+
+[State 2101, 5.2]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "b" || command = "hold_b"
+value = 2162
+
+[State 2101, 5.3]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "c" || command = "hold_c"
+value = 2172
+
+[State 2101, 6]
+type = ChangeState
+trigger1 = AnimElem = 7, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; Light Head Press - Classic Somersault Skull Diver - Attack
+
+[Statedef 2102]
+type    = A
+movetype= A
+physics = A
+juggle  = 1
+ctrl = 0
+anim = 2102
+sprpriority = 2
+
+[State 2102, 1.1]
+type = VelSet
+trigger1 = AnimElem = 1
+x = -1
+y = -5
+
+[State 2102, 1.2]
+type = VelAdd
+trigger1 = AnimElem = 3, >= 0
+x = ifelse(Command = "holdfwd",0.25,ifelse(Command = "holdback",-0.25,0))
+
+[State 2102, 2]
+type = HitDef
+trigger1 = Time = 0
+attr = A, SA
+damage = floor(45/(1+(Var(32)/5.0))),5
+getpower = 15,3
+givepower = 15,5
+animtype = Heavy
+hitflag = MA
+guardflag = H
+priority = 5, Hit
+pausetime = 10,10
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,-70
+hitsound   = S1,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 15
+ground.velocity = -12
+air.velocity = -6,-6
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 5
+envshake.ampl = 3
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 2102, 3]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8603
+id = 8600
+postype = p2
+pos = 0,-30
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+
+[State 2102, 4]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8603
+id = 8601
+postype = p2
+pos = -20,-60
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+
+[State 2102, 5.1]
+type = Explod
+anim = 8005
+trigger1 = MoveHit
+postype = P2
+pos = -10,-70
+ownpal = 1
+scale = 0.9,0.9
+sprpriority = 4 
+persistent = 0
+ignorehitpause = 1
+
+[State 2102, 5.2]
+type = Explod
+trigger1 = AnimElem = 4
+trigger2 = AnimElem = 5, >= 0 && AnimElem = 5, < 2
+anim = ifelse(AnimElem = 5, >= 0 && AnimElem = 5, < 2, 2106, 2105)
+id = 2105
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2102, 5.3]
+type = Explod
+trigger1 = AnimElem = 6, > 2 && NumExplod(2107) = 0
+anim = 2107
+id = 2107
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removetime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2102, 6.1]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 1000,0
+channel = 0
+
+[State 2102, 6.2]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 2,4
+channel = 1
+
+[State 2102, 7]
+type = ChangeState
+trigger1 = AnimElem = 6, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; Medium Head Press - Attack
+
+[Statedef 2110]
+type    = S
+movetype= A
+physics = S
+juggle  = 8
+poweradd= 20
+ctrl = 0
+anim = 2100
+sprpriority = 2
+
+[State 2110, 1]
+type = StateTypeSet
+trigger1 = AnimElem = 2
+statetype = A
+movetype = A
+physics = N
+
+[State 2110, 2]
+type = NotHitBy
+trigger1 = Time < 8
+value = SCA
+
+[State 2110, 3.1]
+type = PlaySnd
+trigger1 = animelem = 2
+value = 3, 0
+channel = 0
+
+[State 2110, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 2,2
+channel = 1
+
+[State 2110, 4.1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = (P2BodyDist X)/30
+y = -11
+
+[State 2110, 4.2]
+type = VelAdd
+trigger1 = AnimElem = 2, >= 0
+y = 0.47
+
+[State 2110, 5]
+type = HitDef
+trigger1 = AnimElem = 5
+attr = A, SA
+animtype  = heavy
+air.animtype = Back
+damage = floor(40/(1+(Var(32)/5.0))),4
+getpower = 13,3
+givepower = 13,4
+hitflag = MA 
+guardflag = H
+pausetime = 1,15
+sparkno = S8003                   
+sparkxy = 10,0
+guard.sparkno = S8007
+hitsound   = S1,5
+guardsound = s0,1
+ground.type = low
+ground.slidetime = 20
+ground.hittime  = 15
+ground.velocity = -10
+air.velocity = -5,-5
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 15
+envshake.ampl = -7
+
+[State 2110, 6]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 2110, 7]
+type = ChangeState
+trigger1 = MoveContact
+value = 2111
+
+[State 2110, 8]
+type = ChangeState
+trigger1 = AnimElem = 5, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; Medium Head Press - End
+
+[Statedef 2111]
+type    = A
+movetype= A
+physics = N
+juggle  = 8
+poweradd= 25
+ctrl = 0
+anim = 2101
+velset = 0,0
+sprpriority = 2
+
+[State 2111, 1]
+type = PlaySnd
+trigger1 = Animelem = 2
+value = 183, 0
+channel = 0
+
+[State 2111, 2]
+type = PlayerPush
+trigger1 = Time = [0,25]
+value = 0
+
+[State 2111, 3.1]
+type = VelSet
+trigger1 = AnimElem = 3
+x = -1
+y = -9
+
+[State 2111, 3.2]
+type = VelAdd
+trigger1 = AnimElem = 3, >= 0
+y = 0.47
+
+[State 2111, 4.1]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "x" || command = "hold_x"
+value = 2102
+
+[State 2111, 4.2]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "y" || command = "hold_y"
+value = 2112
+
+[State 2111, 4.3]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "z" || command = "hold_z"
+value = 2122
+
+[State 2111, 5.1]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "a" || command = "hold_a"
+value = 2152
+
+[State 2111, 5.2]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "b" || command = "hold_b"
+value = 2162
+
+[State 2111, 5.3]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "c" || command = "hold_c"
+value = 2172
+
+[State 2111, 6]
+type = ChangeState
+trigger1 = AnimElem = 7, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; Medium Head Press - Classic Somersault Skull Diver - Attack
+
+[Statedef 2112]
+type    = A
+movetype= A
+physics = A
+juggle  = 1
+ctrl = 0
+anim = 2102
+sprpriority = 2
+
+[State 2112, 1.1]
+type = VelSet
+trigger1 = AnimElem = 1
+x = -1
+y = -5
+
+[State 2112, 1.2]
+type = VelAdd
+trigger1 = AnimElem = 3, >= 0
+x = ifelse(Command = "holdfwd",0.25,ifelse(Command = "holdback",-0.25,0))
+
+[State 2112, 2]
+type = HitDef
+trigger1 = Time = 0
+attr = A, SA
+damage = floor(50/(1+(Var(32)/5.0))),5
+getpower = 17,4
+givepower = 17,6
+animtype = Heavy
+hitflag = MA
+guardflag = H
+priority = 5, Hit
+pausetime = 10,10
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,-70
+hitsound   = S1,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 15
+ground.velocity = -12
+air.velocity = -6,-6
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 10
+envshake.ampl = 5
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 2112, 3]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8603
+id = 8600
+postype = p2
+pos = 0,-30
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+
+[State 2112, 4]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8603
+id = 8601
+postype = p2
+pos = -20,-60
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+
+[State 2112, 5.1]
+type = Explod
+anim = 8005
+trigger1 = MoveHit
+postype = P2
+pos = -10,-70
+ownpal = 1
+scale = 0.9,0.9
+sprpriority = 4 
+persistent = 0
+ignorehitpause = 1
+
+[State 2112, 5.2]
+type = Explod
+trigger1 = AnimElem = 4
+trigger2 = AnimElem = 5, >= 0 && AnimElem = 5, < 2
+anim = ifelse(AnimElem = 5, >= 0 && AnimElem = 5, < 2, 2106, 2105)
+id = 2105
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2112, 5.3]
+type = Explod
+trigger1 = AnimElem = 6, > 2 && NumExplod(2107) = 0
+anim = 2107
+id = 2107
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removetime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2112, 6.1]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 1000,0
+channel = 0
+
+[State 2112, 6.2]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 2,4
+channel = 1
+
+[State 2112, 7]
+type = ChangeState
+trigger1 = AnimElem = 6, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; Heavy Head Press - Attack
+
+[Statedef 2120]
+type    = S
+movetype= A
+physics = S
+juggle  = 8
+poweradd= 22
+ctrl = 0
+anim = 2100
+sprpriority = 2
+
+[State 2120, 1]
+type = StateTypeSet
+trigger1 = AnimElem = 2
+statetype = A
+movetype = A
+physics = N
+
+[State 2120, 2]
+type = NotHitBy
+trigger1 = Time < 8
+value = SCA
+
+[State 2120, 3.1]
+type = PlaySnd
+trigger1 = animelem = 2
+value = 3, 0
+channel = 0
+
+[State 2120, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 2,2
+channel = 1
+
+[State 2120, 4.1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = (P2BodyDist X)/30
+y = -11
+
+[State 2120, 4.2]
+type = VelAdd
+trigger1 = AnimElem = 2, >= 0
+y = 0.47
+
+[State 2120, 5]
+type = HitDef
+trigger1 = AnimElem = 5
+attr = A, SA
+animtype  = heavy
+air.animtype = Back
+damage = floor(45/(1+(Var(32)/5.0))),5
+getpower = 15,3
+givepower = 15,5
+hitflag = MA 
+guardflag = H
+pausetime = 1,15
+sparkno = S8003                   
+sparkxy = 10,0
+guard.sparkno = S8007
+hitsound   = S1,5
+guardsound = s0,1
+ground.type = low
+ground.slidetime = 20
+ground.hittime  = 15
+ground.velocity = -10
+air.velocity = -5,-5
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 20
+envshake.ampl = -10
+
+[State 2120, 6]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 2120, 7]
+type = ChangeState
+trigger1 = MoveContact
+value = 2121
+
+[State 2120, 8]
+type = ChangeState
+trigger1 = AnimElem = 5, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; Heavy Head Press - End
+
+[Statedef 2121]
+type    = A
+movetype= A
+physics = N
+juggle  = 8
+poweradd= 28
+ctrl = 0
+anim = 2101
+velset = 0,0
+sprpriority = 2
+
+[State 2121, 1]
+type = PlaySnd
+trigger1 = Animelem = 2
+value = 183, 0
+channel = 0
+
+[State 2121, 2]
+type = PlayerPush
+trigger1 = Time = [0,25]
+value = 0
+
+[State 2121, 3.1]
+type = VelSet
+trigger1 = AnimElem = 3
+x = -1
+y = -9
+
+[State 2121, 3.2]
+type = VelAdd
+trigger1 = AnimElem = 3, >= 0
+y = 0.47
+
+[State 2121, 4.1]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "x" || command = "hold_x"
+value = 2102
+
+[State 2121, 4.2]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "y" || command = "hold_y"
+value = 2112
+
+[State 2121, 4.3]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "z" || command = "hold_z"
+value = 2122
+
+[State 2121, 5.1]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "a" || command = "hold_a"
+value = 2152
+
+[State 2121, 5.2]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "b" || command = "hold_b"
+value = 2162
+
+[State 2121, 5.3]
+type = ChangeState
+triggerall = AnimElem = 3, = [0,6]
+trigger1 = command = "c" || command = "hold_c"
+value = 2172
+
+[State 2121, 6]
+type = ChangeState
+trigger1 = AnimElem = 7, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; Heavy Head Press - Classic Somersault Skull Diver - Attack
+
+[Statedef 2122]
+type    = A
+movetype= A
+physics = A
+juggle  = 1
+ctrl = 0
+anim = 2102
+sprpriority = 2
+
+[State 2122, 1.1]
+type = VelSet
+trigger1 = AnimElem = 1
+x = -1
+y = -5
+
+[State 2122, 1.2]
+type = VelAdd
+trigger1 = AnimElem = 3, >= 0
+x = ifelse(Command = "holdfwd",0.25,ifelse(Command = "holdback",-0.25,0))
+
+[State 2122, 2]
+type = HitDef
+trigger1 = Time = 0
+attr = A, SA
+damage = floor(55/(1+(Var(32)/5.0))),6
+getpower = 18,4
+givepower = 18,6
+animtype = Heavy
+hitflag = MA
+guardflag = H
+priority = 5, Hit
+pausetime = 10,10
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,-70
+hitsound   = S1,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 15
+ground.velocity = -12
+air.velocity = -6,-6
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 15
+envshake.ampl = 7
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 2122, 3]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8603
+id = 8600
+postype = p2
+pos = 0,-30
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+
+[State 2122, 4]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8603
+id = 8601
+postype = p2
+pos = -20,-60
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+
+[State 2122, 5.1]
+type = Explod
+anim = 8005
+trigger1 = MoveHit
+postype = P2
+pos = -10,-70
+ownpal = 1
+scale = 0.9,0.9
+sprpriority = 4 
+persistent = 0
+ignorehitpause = 1
+
+[State 2122, 5.2]
+type = Explod
+trigger1 = AnimElem = 4
+trigger2 = AnimElem = 5, >= 0 && AnimElem = 5, < 2
+anim = ifelse(AnimElem = 5, >= 0 && AnimElem = 5, < 2, 2106, 2105)
+id = 2105
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2122, 5.3]
+type = Explod
+trigger1 = AnimElem = 6, > 2 && NumExplod(2107) = 0
+anim = 2107
+id = 2107
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removetime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2122, 6.1]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 1000,0
+channel = 0
+
+[State 2122, 6.2]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 2,4
+channel = 1
+
+[State 2122, 7]
+type = ChangeState
+trigger1 = AnimElem = 6, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; All Head Press - Landing
+
+[Statedef 2125]
+type = S
+movetype = A
+physics = S
+anim = 2125
+velset = 0,0
+
+[State 2125, 1]
+type = posset
+trigger1 = Time = 0
+y = 0
+
+[State 2125, 2]
+type = VarSet
+trigger1 = Time = 0
+v = 17
+value = 0
+
+[State 2125, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Light Head Press - Somersault Special Kick - Attack
+
+[Statedef 2152]
+type    = A
+movetype= A
+physics = A
+juggle  = 1
+ctrl = 0
+anim = 2152
+sprpriority = 2
+
+[State 2152, 1.1]
+type = VelSet
+trigger1 = AnimElem = 1
+x = -6
+y = -2
+
+[State 2152, 1.2]
+type = VelAdd
+trigger1 = AnimElem = 3, >= 0 && AnimElem = 5, < 0
+x = 0.5
+y = 0.1
+
+[State 2152, 1.3]
+type = VelSet
+trigger1 = AnimElem = 5, >= 0
+x = 8
+y = 5
+
+[State 2152, 2]
+type = HitDef
+trigger1 = Time = 0
+attr = A, SA
+damage = floor(45/(1+(Var(32)/5.0))),5
+getpower = 15,3
+givepower = 15,5
+animtype = Heavy
+hitflag = MAF
+guardflag = HA
+priority = 5, Hit
+pausetime = 10,10
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,0
+hitsound   = S1,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -5
+air.velocity = -10,7
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 5
+envshake.ampl = 3
+
+[State 2152, 3.1]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 3300,0
+channel = 0
+
+[State 2152, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 2,2
+channel = 1
+
+[State 2152, 4.1]
+type = Explod
+trigger1 = AnimElem = 5, = 0
+anim = 2153
+id = 2153
+postype = P1
+pos = -10,-10
+sprpriority = -10
+ownpal = 1
+
+[State 2152, 4.2]
+type = Explod
+trigger1 = (Time%3 = 2) && (AnimElem = 5, >= 0)
+anim = 2153
+id = 2153
+postype = P1
+pos = 0,0
+sprpriority = -10 + Var(17)
+ownpal = 1
+
+[State 2152, 5.1]
+type = VarSet
+trigger1 = Time = 0
+v = 17
+value = 0
+
+[State 2152, 5.2]
+type = VarAdd
+trigger1 = (Time%3 = 0) && (AnimElem = 5, >= 3) && (Var(17) < 10)
+v = 17
+value = 1
+
+[State 2152, 6]
+type = ChangeState
+trigger1 = AnimElem = 6, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; Medium Head Press - Somersault Special Kick - Attack
+
+[Statedef 2162]
+type    = A
+movetype= A
+physics = A
+juggle  = 1
+ctrl = 0
+anim = 2152
+sprpriority = 2
+
+[State 2162, 1.1]
+type = VelSet
+trigger1 = AnimElem = 1
+x = -6
+y = -2
+
+[State 2162, 1.2]
+type = VelAdd
+trigger1 = AnimElem = 3, >= 0 && AnimElem = 5, < 0
+x = 0.5
+y = 0.1
+
+[State 2162, 1.3]
+type = VelSet
+trigger1 = AnimElem = 5, >= 0
+x = 8
+y = 5
+
+[State 2162, 2]
+type = HitDef
+trigger1 = Time = 0
+attr = A, SA
+damage = floor(50/(1+(Var(32)/5.0))),5
+getpower = 17,4
+givepower = 17,6
+animtype = Heavy
+hitflag = MAF
+guardflag = HA
+priority = 5, Hit
+pausetime = 10,10
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,0
+hitsound   = S1,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -5
+air.velocity = -10,7
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 10
+envshake.ampl = 5
+
+[State 2162, 3.1]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 3300,0
+channel = 0
+
+[State 2162, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 2,2
+channel = 1
+
+[State 2162, 4.1]
+type = Explod
+trigger1 = AnimElem = 5, = 0
+anim = 2153
+id = 2153
+postype = P1
+pos = -10,-10
+sprpriority = -10
+ownpal = 1
+
+[State 2162, 4.2]
+type = Explod
+trigger1 = (Time%3 = 2) && (AnimElem = 5, >= 0)
+anim = 2153
+id = 2153
+postype = P1
+pos = 0,0
+sprpriority = -10 + Var(17)
+ownpal = 1
+
+[State 2162, 5.1]
+type = VarSet
+trigger1 = Time = 0
+v = 17
+value = 0
+
+[State 2162, 5.2]
+type = VarAdd
+trigger1 = (Time%3 = 0) && (AnimElem = 5, >= 3) && (Var(17) < 10)
+v = 17
+value = 1
+
+[State 2162, 6]
+type = ChangeState
+trigger1 = AnimElem = 6, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; Heavy Head Press - Somersault Special Kick - Attack
+
+[Statedef 2172]
+type    = A
+movetype= A
+physics = A
+juggle  = 1
+ctrl = 0
+anim = 2152
+sprpriority = 2
+
+[State 2172, 1.1]
+type = VelSet
+trigger1 = AnimElem = 1
+x = -6
+y = -2
+
+[State 2172, 1.2]
+type = VelAdd
+trigger1 = AnimElem = 3, >= 0 && AnimElem = 5, < 0
+x = 0.5
+y = 0.1
+
+[State 2172, 1.3]
+type = VelSet
+trigger1 = AnimElem = 5, >= 0
+x = 8
+y = 5
+
+[State 2172, 2]
+type = HitDef
+trigger1 = Time = 0
+attr = A, SA
+damage = floor(55/(1+(Var(32)/5.0))),5
+getpower = 18,4
+givepower = 18,6
+animtype = Heavy
+hitflag = MAF
+guardflag = HA
+priority = 5, Hit
+pausetime = 10,10
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,0
+hitsound   = S1,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -5
+air.velocity = -10,7
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 15
+envshake.ampl = 7
+
+[State 2172, 3.1]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 3300,0
+channel = 0
+
+[State 2172, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 2,2
+channel = 1
+
+[State 2172, 4.1]
+type = Explod
+trigger1 = AnimElem = 5, = 0
+anim = 2153
+id = 2153
+postype = P1
+pos = -10,-10
+sprpriority = -10
+ownpal = 1
+
+[State 2172, 4.2]
+type = Explod
+trigger1 = (Time%3 = 2) && (AnimElem = 5, >= 0)
+anim = 2153
+id = 2153
+postype = P1
+pos = 0,0
+sprpriority = -10 + Var(17)
+ownpal = 1
+
+[State 2172, 5.1]
+type = VarSet
+trigger1 = Time = 0
+v = 17
+value = 0
+
+[State 2172, 5.2]
+type = VarAdd
+trigger1 = (Time%3 = 0) && (AnimElem = 5, >= 3) && (Var(17) < 10)
+v = 17
+value = 1
+
+[State 2172, 6]
+type = ChangeState
+trigger1 = AnimElem = 6, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+;------------------------------ Death Slash --------------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Death Slash - Attack
+
+[Statedef 2200]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 2200
+juggle = 5
+sprpriority = 2
+poweradd = 35
+
+[State 2200, 1]
+type = StateTypeSet
+trigger1 = AnimElem = 3
+statetype = A
+movetype = A
+physics = N
+
+[State 2200, 2]
+type = PlaySnd
+trigger1 = animelem = 3
+value = 1000,0
+channel = 0
+
+[State 2200, 3]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 4000,1
+channel = 1
+
+[State 2200, 4]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 1
+
+[State 2200, 5]
+type = HitDef
+trigger1 = AnimElem = 3
+attr = A, HA
+animtype  = heavy
+damage = floor(70/(1+(Var(32)/5.0))),7
+getpower = 23,5
+givepower = 23,8
+hitflag = MAF
+guardflag = MA
+pausetime = 8,7
+sparkno = S8004
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,5
+guardsound = s0,1
+ground.type = Low
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -4,-6
+fall.recover = 0
+air.type = Low
+air.velocity = -4,-6
+fall = 1
+air.fall = 1
+envshake.time = 5
+envshake.ampl = 3
+fall.envshake.time = 10
+fall.envshake.ampl = -5
+
+[State 2200, 6.1]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 2200, 6.2]
+type = Explod
+trigger1 = AnimElem = 4
+anim = 2201
+id = 2201
+pos = 10,-70
+postype = p1
+sprpriority = 3
+ownpal = 1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2200, 7]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 2225
+
+;---------------------------------------------------------------------------
+; Medium Death Slash - Attack
+
+[Statedef 2210]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 2210
+juggle = 5
+sprpriority = 2
+poweradd = 45
+
+[State 2210, 1]
+type = StateTypeSet
+trigger1 = AnimElem = 3
+statetype = A
+movetype = A
+physics = N
+
+[State 2210, 2]
+type = PlaySnd
+trigger1 = animelem = 3
+value = 1000,0
+channel = 0
+
+[State 2210, 3]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 4000,1
+channel = 1
+
+[State 2210, 4]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 1.25
+
+[State 2210, 5]
+type = HitDef
+trigger1 = AnimElem = 3
+trigger2 = AnimElem = 4, = 0
+attr = A, HA
+animtype  = heavy
+damage = floor(45/(1+(Var(32)/5.0))),5
+getpower = 15,4
+givepower = 15,5
+hitflag = MAF
+guardflag = MA
+pausetime = 7,6
+sparkno = S8004
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,5
+guardsound = s0,1
+ground.type = Low
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -4,-6
+fall.recover = 0
+air.type = Low
+air.velocity = -4,-6
+fall = 1
+air.fall = 1
+envshake.time = 10
+envshake.ampl = 5
+fall.envshake.time = 10
+fall.envshake.ampl = -5
+
+[State 2210, 6.1]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 2210, 6.2]
+type = Explod
+trigger1 = AnimElem = 4
+anim = 2201
+id = 2201
+pos = 10,-70
+postype = p1
+sprpriority = 3
+ownpal = 1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2210, 7]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 2225
+
+;---------------------------------------------------------------------------
+; Heavy Death Slash - Attack
+
+[Statedef 2220]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 2220
+juggle = 5
+sprpriority = 2
+poweradd = 53
+
+[State 2220, 1]
+type = StateTypeSet
+trigger1 = AnimElem = 3
+statetype = A
+movetype = A
+physics = N
+
+[State 2220, 2]
+type = PlaySnd
+trigger1 = animelem = 3
+value = 1000,0
+channel = 0
+
+[State 2220, 3]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 4000,1
+channel = 1
+
+[State 2220, 4]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 1.5
+
+[State 2220, 5]
+type = HitDef
+trigger1 = AnimElem = 3
+trigger2 = AnimElem = 4, = 0
+trigger3 = AnimElem = 4, = 4
+attr = A, HA
+animtype  = heavy
+damage = floor(35/(1+(Var(32)/5.0))),4
+getpower = 12,3
+givepower = 12,4
+hitflag = MAF
+guardflag = MA
+pausetime = 6,5
+sparkno = S8004
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,5
+guardsound = s0,1
+ground.type = Low
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -4,-6
+fall.recover = 0
+air.type = Low
+air.velocity = -4,-6
+fall = 1
+air.fall = 1
+envshake.time = 15
+envshake.ampl = 7
+fall.envshake.time = 10
+fall.envshake.ampl = -5
+
+[State 2220, 6.1]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 2220, 6.2]
+type = Explod
+trigger1 = AnimElem = 4
+anim = 2201
+id = 2201
+pos = 10,-70
+postype = p1
+sprpriority = 3
+ownpal = 1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2220, 7]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 2225
+
+;---------------------------------------------------------------------------
+; All Death Slash - Landing
+
+[Statedef 2225]
+type = S
+movetype = A
+physics = S
+anim = 2225
+velset = 0,0
+
+[State 2225, 1]
+type = posset
+trigger1 = Time = 0
+y = 0
+
+[State 2225, 2]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;---------------------------- Air Death Slash ------------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Air Death Slash - Attack
+
+[Statedef 2250]
+type    = A
+movetype= A
+physics = N
+ctrl = 0
+anim = 2250
+juggle = 5
+sprpriority = 2
+poweradd = 35
+
+[State 2250, 2]
+type = PlaySnd
+trigger1 = animelem = 3
+value = 1000,0
+channel = 0
+
+[State 2250, 3]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 4000,1
+channel = 1
+
+[State 2250, 4]
+type = VelSet
+trigger1 = AnimElem = 2
+x = ifelse(Vel X = 0, 0, ifelse(Vel X > 0, 0.5, -0.5))
+y = 0
+
+[State 2250, 5]
+type = HitDef
+trigger1 = AnimElem = 3
+attr = A, SA
+animtype  = heavy
+damage = floor(70/(1+(Var(32)/5.0))),7
+getpower = 23,5
+givepower = 23,8
+hitflag = MAF
+guardflag = MA
+pausetime = 8,7
+sparkno = S8004
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,5
+guardsound = s0,1
+ground.type = Low
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -4,-6
+fall.recover = 0
+air.type = Low
+air.velocity = -4,-6
+fall = 1
+air.fall = 1
+envshake.time = 5
+envshake.ampl = 3
+fall.envshake.time = 10
+fall.envshake.ampl = -5
+
+[State 2250, 6]
+type = Explod
+trigger1 = AnimElem = 4
+anim = 2201
+id = 2201
+pos = 10,-70
+postype = p1
+sprpriority = 3
+ownpal = 1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2250, 7]
+type = VelAdd
+trigger1 = AnimElem = 7, >= 0
+y = 0.47
+
+[State 2250, 8.1]
+type = ChangeState
+trigger1 = AnimElem = 7, >= 0 && Pos Y >= 0
+value = 2271
+ctrl = 0
+
+[State 2250, 8.2]
+type = ChangeState
+trigger1 = AnimElem = 7, = 0 && Var(14) = 1
+value = 730
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Medium Air Death Slash - Attack
+
+[Statedef 2260]
+type    = A
+movetype= A
+physics = N
+ctrl = 0
+anim = 2260
+juggle = 5
+sprpriority = 2
+poweradd = 45
+
+[State 2260, 2]
+type = PlaySnd
+trigger1 = animelem = 3
+value = 1000,0
+channel = 0
+
+[State 2260, 3]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 4000,1
+channel = 1
+
+[State 2260, 4]
+type = VelSet
+trigger1 = AnimElem = 2
+x = ifelse(Vel X = 0, 0, ifelse(Vel X > 0, 0.75, -0.75))
+y = 0
+
+[State 2260, 5]
+type = HitDef
+trigger1 = AnimElem = 3
+trigger2 = AnimElem = 4, = 0
+attr = A, HA
+animtype  = heavy
+damage = floor(45/(1+(Var(32)/5.0))),5
+getpower = 15,4
+givepower = 15,5
+hitflag = MAF
+guardflag = MA
+pausetime = 7,6
+sparkno = S8004
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,5
+guardsound = s0,1
+ground.type = Low
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -4,-6
+fall.recover = 0
+air.type = Low
+air.velocity = -4,-6
+fall = 1
+air.fall = 1
+envshake.time = 10
+envshake.ampl = 5
+fall.envshake.time = 10
+fall.envshake.ampl = -5
+
+[State 2260, 6]
+type = Explod
+trigger1 = AnimElem = 4
+anim = 2201
+id = 2201
+pos = 10,-70
+postype = p1
+sprpriority = 3
+ownpal = 1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2260, 7]
+type = VelAdd
+trigger1 = AnimElem = 7, >= 0
+y = 0.47
+
+[State 2260, 8.1]
+type = ChangeState
+trigger1 = AnimElem = 7, >= 0 && Pos Y >= 0
+value = 2271
+ctrl = 0
+
+[State 2260, 8.2]
+type = ChangeState
+trigger1 = AnimElem = 7, = 0 && Var(14) = 1
+value = 730
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Heavy Air Death Slash - Attack
+
+[Statedef 2270]
+type    = A
+movetype= A
+physics = N
+ctrl = 0
+anim = 2270
+juggle = 5
+sprpriority = 2
+poweradd = 53
+
+[State 2270, 2]
+type = PlaySnd
+trigger1 = animelem = 3
+value = 1000,0
+channel = 0
+
+[State 2270, 3]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 4000,1
+channel = 1
+
+[State 2270, 4]
+type = VelSet
+trigger1 = AnimElem = 2
+x = ifelse(Vel X = 0, 0, ifelse(Vel X > 0, 1, -1))
+y = 0
+
+[State 2270, 5]
+type = HitDef
+trigger1 = AnimElem = 3
+trigger2 = AnimElem = 4, = 0
+trigger3 = AnimElem = 4, = 4
+attr = A, HA
+animtype  = heavy
+damage = floor(35/(1+(Var(32)/5.0))),4
+getpower = 12,3
+givepower = 12,4
+hitflag = MAF
+guardflag = MA
+pausetime = 6,5
+sparkno = S8004
+sparkxy = -10,-60
+guard.sparkno = S8007
+hitsound   = S1,5
+guardsound = s0,1
+ground.type = Low
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -4,-6
+fall.recover = 0
+air.type = Low
+air.velocity = -4,-6
+fall = 1
+air.fall = 1
+envshake.time = 15
+envshake.ampl = 7
+fall.envshake.time = 10
+fall.envshake.ampl = -5
+
+[State 2270, 6]
+type = Explod
+trigger1 = AnimElem = 4
+anim = 2201
+id = 2201
+pos = 10,-70
+postype = p1
+sprpriority = 3
+ownpal = 1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2270, 7]
+type = VelAdd
+trigger1 = AnimElem = 7, >= 0
+y = 0.47
+
+[State 2270, 8.1]
+type = ChangeState
+trigger1 = AnimElem = 7, >= 0 && Pos Y >= 0
+value = 2271
+ctrl = 0
+
+[State 2270, 8.2]
+type = ChangeState
+trigger1 = AnimElem = 7, = 0 && Var(14) = 1
+value = 730
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; All Air Death Slash - Landing
+
+[Statedef 2271]
+type = S
+movetype = A
+physics = S
+anim = 2225
+velset = 0,0
+
+[State 2271, 1]
+type = posset
+trigger1 = Time = 0
+y = 0
+
+[State 2271, 2]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;------------------------------ Illusion Strike ----------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Illusion Strike - Attempt
+
+[Statedef 2300]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 2300
+juggle = 5
+sprpriority = 2
+poweradd = 20
+
+[State 2300, 1.1]
+type = PlaySnd
+trigger1 = Time = 4
+value = 199,0
+channel = 0
+
+[State 2300, 1.2]
+type = PlaySnd
+trigger1 = Time = 4
+value = 199,0
+channel = 0
+
+[State 2300, 1.3]
+type = PlaySnd
+trigger1 = Time = 7
+value = 185,1
+channel = 1
+
+[State 2300, 2]
+type = ReversalDef
+trigger1 = Time = [2,18]
+reversal.attr = SCA, NA, SA, HA
+pausetime = 15,30
+hitsound = S4,6
+sparkno = S8003
+sparkxy = 0,-50
+p1stateno = 2305
+
+[State 2300, 3]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 2300, 4]
+type = Explod
+trigger1 = AnimElem = 19 && NumExplod(2303) = 0
+anim = 2303
+id = 2303
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 3
+
+[State 2300, 5]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 2301
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; All Illusion Strike - Landing
+
+[Statedef 2301]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 2301
+velset = 0,0
+
+[State 2301, 1]
+type = PlaySnd
+trigger1 = Time = 0
+value = 0,0
+channel = 1
+
+[State 2301, 2]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 2301, 3]
+type = EnvShake
+trigger1 = Time = 0
+time = 5
+ampl = -3
+
+[State 2301, 4]
+type = Explod
+trigger1 = Time = 0 && NumExplod(2302) = 0
+anim = 2302
+id = 2302
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 3
+
+[State 2301, 5]
+type = Explod
+trigger1 = Time = 0 && NumExplod(8656) = 0
+anim = 8656
+id = 8656
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = -1
+
+[State 2301, 6]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Light Illusion Strike - Shadow Warp
+
+[Statedef 2305]
+type    = S
+movetype= A
+physics = S
+juggle  = 0
+ctrl = 0
+anim = 2305
+velset = 0,0
+
+[State 2305, 1]
+type = EnvColor
+trigger1 = Time = 0
+value = 255, 255, 255
+time = 2
+
+[State 2305, 2]
+type = PosAdd
+trigger1 = AnimElem = 7, = 2
+x = (floor(P2BodyDist X))+ 70
+
+[State 2305, 3]
+type = Screenbound
+trigger1 = AnimElem = 7, >= 2
+value = 0
+movecamera = 0,0
+
+[State 2305, 4.1]
+type = PlaySnd
+trigger1 = Time = 0
+value = 183,0
+channel = 0
+
+[State 2305, 4.2]
+type = Playsnd
+trigger1 = AnimElem = 2
+value = 750,1
+channel = 1
+
+[State 2305, 4.3]
+type = Playsnd
+trigger1 = AnimElem = 8
+value = 750,2
+channel = 2
+
+[State 2305, 5]
+type = NotHitBy
+trigger1 = Time >= 0
+value = SCA
+Time = 1
+
+[State 2305, 6]
+type = Turn
+trigger1 = AnimTime = 0
+
+[State 2305, 7]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 2306
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Light Illusion Strike - Standing Medium Kick
+
+[Statedef 2306]
+type    = A
+movetype= A
+physics = N
+juggle  = 1
+poweradd = 20
+ctrl = 0
+velset = 0,0
+anim = 2306
+sprpriority = 2
+
+[State 2306, 1]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 2306, 2]
+type = HitDef
+trigger1 = AnimElem = 3
+attr = S, SA
+animtype  = Heavy
+damage = 80,8
+getpower = 26,6
+givepower = 26,8
+hitflag = MAF
+priority = 5, Hit
+guardflag = M
+pausetime = 10,5
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,-65
+hitsound   = S1,6
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -8,-3
+air.velocity = -7,-4
+fall = 1
+envshake.time = 15
+envshake.ampl = 7
+
+[State 2306, 3]
+type = Explod
+anim = 8006
+trigger1 = MoveHit
+postype = P2
+pos = -10,-65
+ownpal = 1
+sprpriority = 4 
+persistent = 0
+ignorehitpause = 1
+
+[State 2306, 4]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 3,3
+channel = 0
+
+[State 2306, 5]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 2,2
+channel = 1
+
+[State 2306, 6]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Medium Illusion Strike - Attempt
+
+[Statedef 2310]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 2300
+juggle = 5
+sprpriority = 2
+poweradd = 22
+
+[State 2310, 1.1]
+type = PlaySnd
+trigger1 = Time = 4
+value = 199,0
+channel = 0
+
+[State 2310, 1.2]
+type = PlaySnd
+trigger1 = Time = 4
+value = 199,0
+channel = 0
+
+[State 2310, 1.3]
+type = PlaySnd
+trigger1 = Time = 7
+value = 185,1
+channel = 1
+
+[State 2310, 2]
+type = ReversalDef
+trigger1 = Time = [2,18]
+reversal.attr = SCA, NA, SA, HA
+pausetime = 15,30
+hitsound = S4,6
+sparkno = S8003
+sparkxy = 0,-50
+p1stateno = 2315
+
+[State 2310, 3]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 2310, 4]
+type = Explod
+trigger1 = AnimElem = 19 && NumExplod(2303) = 0
+anim = 2303
+id = 2303
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 3
+
+[State 2310, 5]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 2301
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Medium Illusion Strike - Shadow Warp
+
+[Statedef 2315]
+type    = S
+movetype= A
+physics = S
+juggle  = 0
+ctrl = 0
+anim = 2305
+velset = 0,0
+
+[State 2315, 1]
+type = EnvColor
+trigger1 = Time = 0
+value = 255, 255, 255
+time = 2
+
+[State 2315, 2]
+type = PosAdd
+trigger1 = AnimElem = 7, = 2
+x = (floor(P2BodyDist X))+ 70
+
+[State 2315, 3]
+type = Screenbound
+trigger1 = AnimElem = 7, >= 2
+value = 0
+movecamera = 0,0
+
+[State 2315, 4.1]
+type = PlaySnd
+trigger1 = Time = 0
+value = 183,0
+channel = 0
+
+[State 2315, 4.2]
+type = Playsnd
+trigger1 = AnimElem = 2
+value = 750,1
+channel = 1
+
+[State 2315, 4.3]
+type = Playsnd
+trigger1 = AnimElem = 8
+value = 750,2
+channel = 2
+
+[State 2315, 5]
+type = NotHitBy
+trigger1 = Time >= 0
+value = SCA
+Time = 1
+
+[State 2315, 6]
+type = Turn
+trigger1 = AnimTime = 0
+
+[State 2315, 7]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 2316
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Medium Illusion Strike - Standing Combo Kick
+
+[Statedef 2316]
+type    = A
+movetype= A
+physics = N
+juggle  = 1
+poweradd= 23
+ctrl = 0
+velset = 0,0
+anim = 2316
+sprpriority = 2
+
+[State 2316, 1]
+type = Explod
+trigger1 = AnimElem = 4
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 2316, 2.1]
+type = HitDef
+trigger1 = AnimElem = 3
+attr = S, SA
+animtype  = Medium
+damage = 30,3
+getpower = 10,2
+givepower = 10,3
+hitflag = MAF
+priority = 5, Hit
+guardflag = M
+pausetime = 5,10
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,-60
+hitsound   = S1,4
+guardsound = S0,1
+ground.type = Low
+ground.slidetime = 5
+ground.hittime  = 11
+ground.velocity = -1
+air.velocity = -1,-3
+envshake.time = 10
+envshake.ampl = 5
+
+[State 2316, 2.2]
+type = HitDef
+trigger1 = AnimElem = 6
+attr = S, SA
+animtype  = Heavy
+damage = 70,7
+getpower = 23,5
+givepower = 23,8
+hitflag = MAF
+priority = 5, Hit
+guardflag = M
+pausetime = 10,5
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,-65
+hitsound   = S1,6
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -8,-3
+air.velocity = -7,-4
+fall = 1
+envshake.time = 15
+envshake.ampl = 7
+
+[State 2316, 3.1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 3,1
+channel = 0
+
+[State 2316, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 3,3
+channel = 0
+
+[State 2316, 4.1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 2,1
+channel = 1
+
+[State 2316, 4.2]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 2,2
+channel = 1
+
+[State 2316, 5]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Heavy Illusion Strike - Attempt
+
+[Statedef 2320]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 2300
+juggle = 5
+sprpriority = 2
+poweradd = 25
+
+[State 2320, 1.1]
+type = PlaySnd
+trigger1 = Time = 4
+value = 199,0
+channel = 0
+
+[State 2320, 1.2]
+type = PlaySnd
+trigger1 = Time = 4
+value = 199,0
+channel = 0
+
+[State 2320, 1.3]
+type = PlaySnd
+trigger1 = Time = 7
+value = 185,1
+channel = 1
+
+[State 2320, 2]
+type = ReversalDef
+trigger1 = Time = [2,18]
+reversal.attr = SCA, NA, SA, HA
+pausetime = 15,30
+hitsound = S4,6
+sparkno = S8003
+sparkxy = 0,-50
+p1stateno = 2325
+
+[State 2320, 3]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 2320, 4]
+type = Explod
+trigger1 = AnimElem = 19 && NumExplod(2303) = 0
+anim = 2303
+id = 2303
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 3
+
+[State 2320, 5]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 2301
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Heavy Illusion Strike - Shadow Warp
+
+[Statedef 2325]
+type    = S
+movetype= A
+physics = S
+juggle  = 0
+ctrl = 0
+anim = 2305
+velset = 0,0
+
+[State 2325, 1]
+type = EnvColor
+trigger1 = Time = 0
+value = 255, 255, 255
+time = 2
+
+[State 2325, 2]
+type = PosAdd
+trigger1 = AnimElem = 7, = 2
+x = (floor(P2BodyDist X))+ 70
+
+[State 2325, 3]
+type = Screenbound
+trigger1 = AnimElem = 7, >= 2
+value = 0
+movecamera = 0,0
+
+[State 2325, 4.1]
+type = PlaySnd
+trigger1 = Time = 0
+value = 183,0
+channel = 0
+
+[State 2325, 4.2]
+type = Playsnd
+trigger1 = AnimElem = 2
+value = 750,1
+channel = 1
+
+[State 2325, 4.3]
+type = Playsnd
+trigger1 = AnimElem = 8
+value = 750,2
+channel = 2
+
+[State 2325, 5]
+type = NotHitBy
+trigger1 = Time >= 0
+value = SCA
+Time = 1
+
+[State 2325, 6]
+type = Turn
+trigger1 = AnimTime = 0
+
+[State 2325, 7]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 2326
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Heavy Illusion Strike - Standing Combo Kick
+
+[Statedef 2326]
+type    = A
+movetype= A
+physics = N
+juggle  = 1
+poweradd= 25
+ctrl = 0
+velset = 0,0
+anim = 2326
+sprpriority = 2
+
+[State 2326, 1]
+type = Explod
+trigger1 = AnimElem = 8
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 2326, 2.1]
+type = HitDef
+trigger1 = AnimElem = 3
+attr = S, SA
+animtype  = Medium
+damage = 20,2
+getpower = 7,2
+givepower = 7,2
+hitflag = MAF
+priority = 5, Hit
+guardflag = M
+pausetime = 5,10
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,-60
+hitsound   = S1,4
+guardsound = S0,1
+ground.type = Low
+ground.slidetime = 5
+ground.hittime  = 11
+ground.velocity = -1
+air.velocity = -1,-3
+envshake.time = 10
+envshake.ampl = 5
+
+[State 2326, 2.2]
+type = HitDef
+trigger1 = AnimElem = 6
+attr = S, SA
+damage = 40,4
+getpower = 13,3
+givepower = 13,4
+animtype = Heavy
+priority = 5, Hit
+guardflag = MA
+pausetime = 5,12
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,-70
+hitsound   = S1,5
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 20
+ground.hittime  = 20
+ground.velocity = -1
+air.velocity = -1,-3
+envshake.time = 10
+envshake.ampl = 5
+
+[State 2316, 2.3]
+type = HitDef
+trigger1 = AnimElem = 10
+attr = S, SA
+animtype  = Heavy
+damage = 60,6
+getpower = 20,5
+givepower = 20,7
+hitflag = MAF
+priority = 5, Hit
+guardflag = M
+pausetime = 10,5
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,-65
+hitsound   = S1,6
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -8,-3
+air.velocity = -7,-4
+fall = 1
+envshake.time = 15
+envshake.ampl = 7
+
+[State 2326, 3.1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 3,1
+channel = 0
+
+[State 2326, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 3,2
+channel = 0
+
+[State 2326, 3.3]
+type = PlaySnd
+trigger1 = AnimElem = 9
+value = 3,3
+channel = 0
+
+[State 2326, 4.1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 2,1
+channel = 1
+
+[State 2326, 4.2]
+type = PlaySnd
+trigger1 = AnimElem = 5
+trigger2 = AnimElem = 9
+value = 2,2
+channel = 1
+
+[State 2326, 5]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;--------------------------- Possession Touch ------------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Possession Touch - Attempt
+
+[Statedef 2500]
+type    = S
+movetype= A
+physics = S
+juggle  = 0
+velset = 0,0
+ctrl = 0
+anim = 2500
+sprpriority = 2
+
+[State 2500, 1]
+type = HitDef
+Trigger1 = Time = 0
+attr = S, NT
+hitflag = M-
+priority = 1, Miss
+sparkno = -1
+sprpriority = 1
+p1facing = ifelse (command = "holdfwd", 1, -1)
+p2facing = 1
+p1stateno = 2505
+p2stateno = 2506
+fall = 1
+palfx.time = 80
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 2500, 2.1]
+type = Playsnd
+trigger1 = AnimElem = 1
+value = 3,1
+
+[State 2500, 2.2]
+type = Playsnd
+trigger1 = AnimElem = 3
+value = 800,0
+channel = 0
+
+[State 2500, 3]
+type = ChangeState
+Trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Light Possession Touch - Sucess
+
+[Statedef 2505]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+anim = 2505
+poweradd = 75
+
+[State 2505, 1.1]
+type = PlaySnd
+trigger1 = Time = 0
+value = 4,0
+channel = 1
+
+[State 2505, 1.2]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 3,2
+channel = 0
+
+[State 2505, 1.3]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 815,0
+channel = 1
+
+[State 2505, 1.4]
+type = PlaySnd
+trigger1 = AnimElem = 6
+value = 810,0
+channel = 0
+
+[State 2505, 2.1]
+type = Width
+trigger1 = Time >= 0
+edge = 0,40
+
+[State 2505, 2.2]
+type = NotHitBy
+trigger1 = Time >= 0
+value = SCA
+time = 1
+
+[State 2505, 3.1]
+type = TargetBind
+trigger1 = Time = 0
+pos = 65, 0
+
+[State 2505, 3.2]
+type = TargetBind
+trigger1 = AnimElem = 4
+pos = 100, 0
+
+[State 2505, 4.1]
+type = EnvShake
+trigger1 = AnimElem = 5
+time = 50
+ampl = -5
+
+[State 2505, 4.2]
+type = EnvShake
+trigger1 = AnimElem = 6
+time = 20
+ampl = 10
+ignorehitpause = 1
+
+[State 2505, 5]
+type = BGPalfx
+trigger1 = AnimElem = 5, = 0
+trigger2 = AnimElem = 5, = 5
+trigger3 = AnimElem = 5, = 10
+trigger4 = AnimElem = 5, = 15
+trigger5 = AnimElem = 5, = 20
+trigger6 = AnimElem = 5, = 25
+trigger7 = AnimElem = 5, = 30
+trigger8 = AnimElem = 5, = 35
+trigger9 = AnimElem = 5, = 40
+trigger10 = AnimElem = 5, = 45
+invertall = 1
+mul = 0,0,0
+ignorehitpause = 1
+time = 2
+color = 255 
+
+[State 2505, 6.1]
+type = Explod
+trigger1 = AnimElemTime(1) = 1
+Anim = 8008
+ID = 8008
+postype = P1
+facing = 1
+pos = 50,-70
+sprpriority = 3
+
+[State 2505, 6.2]
+type = Explod
+trigger1 = AnimElem = 5, >= 0 && AnimElem = 5, < 49
+anim = 2501
+id = 2501
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2505, 6.3]
+type = Explod
+trigger1 = AnimElem = 5, >= 0 && NumExplod(8640) = 0
+anim = 8640
+id = 8640
+pos = 85,-65
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2505, 6.4]
+type = RemoveExplod
+trigger1 = AnimElem = 5, = 45
+id = 8640
+
+[State 2505, 6.5]
+type = Explod
+trigger1 = AnimElem = 6
+anim = 8610
+id = 8610
+pos = 100,-60
+postype = p1
+sprpriority = 100
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2505, 6.6]
+type = Explod
+trigger1 = AnimElem = 6
+anim = 4520
+id = 4520
+pos = -10,-75
+postype = p1
+sprpriority = 4
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2505, 7]
+type = HitDef
+trigger1 = AnimElem = 6
+attr = S, SA
+damage = 80,8
+getpower = 26,6
+givepower = 26,8
+animtype = Heavy
+guardflag = HA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 10,4
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,-90
+hitsound   = S815,1
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -3,-9
+air.type = Low
+air.velocity = -3,-9
+air.fall = 1
+fall = 1
+fall.recover = 0
+fall.envshake.time = 20
+fall.envshake.ampl = -8
+palfx.time = 80
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 2505, 8]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8600
+id = 8600
+postype = p2
+pos = 0,-30
+ownpal = 1
+sprpriority = 99
+bindtime = -1
+ignorehitpause = 1
+
+[State 2505, 9]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8600
+id = 8601
+postype = p2
+pos = -20,-60
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+
+[State 2505, 10]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; All Possession Touch - Custom Get Hit
+
+[Statedef 2506]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+
+[State 2506, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 2506
+
+[State 2506, 2]
+type = NotHitBy
+trigger1 = Time = [0,65]
+value = SCA
+time = 1
+
+;---------------------------------------------------------------------------
+; Medium Possession Touch - Attempt
+
+[Statedef 2510]
+type    = S
+movetype= A
+physics = S
+juggle  = 0
+velset = 0,0
+ctrl = 0
+anim = 2500
+sprpriority = 2
+
+[State 2510, 1]
+type = HitDef
+Trigger1 = Time = 0
+attr = S, NT
+hitflag = M-
+priority = 1, Miss
+sparkno = -1
+sprpriority = 1
+p1facing = ifelse (command = "holdfwd", 1, -1)
+p2facing = 1
+p1stateno = 2515
+p2stateno = 2506
+fall = 1
+palfx.time = 80
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 2510, 2.1]
+type = Playsnd
+trigger1 = AnimElem = 1
+value = 3,1
+
+[State 2510, 2.2]
+type = Playsnd
+trigger1 = AnimElem = 3
+value = 800,0
+channel = 0
+
+[State 2510, 3]
+type = ChangeState
+Trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Medium Possession Touch - Sucess
+
+[Statedef 2515]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+anim = 2505
+poweradd = 75
+
+[State 2515, 1.1]
+type = PlaySnd
+trigger1 = Time = 0
+value = 4,0
+channel = 1
+
+[State 2515, 1.2]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 3,2
+channel = 0
+
+[State 2515, 1.3]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 815,0
+channel = 1
+
+[State 2515, 1.4]
+type = PlaySnd
+trigger1 = AnimElem = 6
+value = 810,0
+channel = 0
+
+[State 2515, 2.1]
+type = Width
+trigger1 = Time >= 0
+edge = 0,40
+
+[State 2515, 2.2]
+type = NotHitBy
+trigger1 = Time >= 0
+value = SCA
+time = 1
+
+[State 2515, 3.1]
+type = TargetBind
+trigger1 = Time = 0
+pos = 65, 0
+
+[State 2515, 3.2]
+type = TargetBind
+trigger1 = AnimElem = 4
+pos = 100, 0
+
+[State 2515, 4.1]
+type = EnvShake
+trigger1 = AnimElem = 5
+time = 50
+ampl = -5
+
+[State 2515, 4.2]
+type = EnvShake
+trigger1 = AnimElem = 6
+time = 20
+ampl = 10
+ignorehitpause = 1
+
+[State 2515, 5]
+type = BGPalfx
+trigger1 = AnimElem = 5, = 0
+trigger2 = AnimElem = 5, = 5
+trigger3 = AnimElem = 5, = 10
+trigger4 = AnimElem = 5, = 15
+trigger5 = AnimElem = 5, = 20
+trigger6 = AnimElem = 5, = 25
+trigger7 = AnimElem = 5, = 30
+trigger8 = AnimElem = 5, = 35
+trigger9 = AnimElem = 5, = 40
+trigger10 = AnimElem = 5, = 45
+invertall = 1
+mul = 0,0,0
+ignorehitpause = 1
+time = 2
+color = 255 
+
+[State 2515, 6.1]
+type = Explod
+trigger1 = AnimElemTime(1) = 1
+Anim = 8008
+ID = 8008
+postype = P1
+facing = 1
+pos = 50,-70
+sprpriority = 3
+
+[State 2515, 6.2]
+type = Explod
+trigger1 = AnimElem = 5, >= 0 && AnimElem = 5, < 49
+anim = 2501
+id = 2501
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2515, 6.3]
+type = Explod
+trigger1 = AnimElem = 5, >= 0 && NumExplod(8640) = 0
+anim = 8640
+id = 8640
+pos = 85,-65
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2515, 6.4]
+type = RemoveExplod
+trigger1 = AnimElem = 5, = 45
+id = 8640
+
+[State 2515, 6.5]
+type = Explod
+trigger1 = AnimElem = 6
+anim = 8610
+id = 8610
+pos = 100,-60
+postype = p1
+sprpriority = 100
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2515, 6.6]
+type = Explod
+trigger1 = AnimElem = 6
+anim = 4520
+id = 4520
+pos = -10,-75
+postype = p1
+sprpriority = 4
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2515, 7]
+type = HitDef
+trigger1 = AnimElem = 6
+attr = S, SA
+damage = 100,10
+getpower = 38,8
+givepower = 38,12
+animtype = Heavy
+guardflag = HA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 10,4
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,-90
+hitsound   = S815,1
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -3,-9
+air.type = Low
+air.velocity = -3,-9
+air.fall = 1
+fall = 1
+fall.recover = 0
+fall.envshake.time = 20
+fall.envshake.ampl = -8
+palfx.time = 80
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 2515, 8]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8600
+id = 8600
+postype = p2
+pos = 0,-30
+ownpal = 1
+sprpriority = 99
+bindtime = -1
+ignorehitpause = 1
+
+[State 2515, 9]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8600
+id = 8601
+postype = p2
+pos = -20,-60
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+
+[State 2515, 10]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Heavy Possession Touch - Attempt
+
+[Statedef 2520]
+type    = S
+movetype= A
+physics = S
+juggle  = 0
+velset = 0,0
+ctrl = 0
+anim = 2500
+sprpriority = 2
+
+[State 2520, 1]
+type = HitDef
+Trigger1 = Time = 0
+attr = S, NT
+hitflag = M-
+priority = 1, Miss
+sparkno = -1
+sprpriority = 1
+p1facing = ifelse (command = "holdfwd", 1, -1)
+p2facing = 1
+p1stateno = 2525
+p2stateno = 2506
+fall = 1
+palfx.time = 80
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 2520, 2.1]
+type = Playsnd
+trigger1 = AnimElem = 1
+value = 3,1
+
+[State 2520, 2.2]
+type = Playsnd
+trigger1 = AnimElem = 3
+value = 800,0
+channel = 0
+
+[State 2520, 3]
+type = ChangeState
+Trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Heavy Possession Touch - Sucess
+
+[Statedef 2525]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+anim = 2505
+poweradd = 75
+
+[State 2525, 1.1]
+type = PlaySnd
+trigger1 = Time = 0
+value = 4,0
+channel = 1
+
+[State 2525, 1.2]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 3,2
+channel = 0
+
+[State 2525, 1.3]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 815,0
+channel = 1
+
+[State 2525, 1.4]
+type = PlaySnd
+trigger1 = AnimElem = 6
+value = 810,0
+channel = 0
+
+[State 2525, 2.1]
+type = Width
+trigger1 = Time >= 0
+edge = 0,40
+
+[State 2525, 2.2]
+type = NotHitBy
+trigger1 = Time >= 0
+value = SCA
+time = 1
+
+[State 2525, 3.1]
+type = TargetBind
+trigger1 = Time = 0
+pos = 65, 0
+
+[State 2525, 3.2]
+type = TargetBind
+trigger1 = AnimElem = 4
+pos = 100, 0
+
+[State 2525, 4.1]
+type = EnvShake
+trigger1 = AnimElem = 5
+time = 50
+ampl = -5
+
+[State 2525, 4.2]
+type = EnvShake
+trigger1 = AnimElem = 6
+time = 20
+ampl = 10
+ignorehitpause = 1
+
+[State 2525, 5]
+type = BGPalfx
+trigger1 = AnimElem = 5, = 0
+trigger2 = AnimElem = 5, = 5
+trigger3 = AnimElem = 5, = 10
+trigger4 = AnimElem = 5, = 15
+trigger5 = AnimElem = 5, = 20
+trigger6 = AnimElem = 5, = 25
+trigger7 = AnimElem = 5, = 30
+trigger8 = AnimElem = 5, = 35
+trigger9 = AnimElem = 5, = 40
+trigger10 = AnimElem = 5, = 45
+invertall = 1
+mul = 0,0,0
+ignorehitpause = 1
+time = 2
+color = 255 
+
+[State 2525, 6.1]
+type = Explod
+trigger1 = AnimElemTime(1) = 1
+Anim = 8008
+ID = 8008
+postype = P1
+facing = 1
+pos = 50,-70
+sprpriority = 3
+
+[State 2525, 6.2]
+type = Explod
+trigger1 = AnimElem = 5, >= 0 && AnimElem = 5, < 49
+anim = 2501
+id = 2501
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2525, 6.3]
+type = Explod
+trigger1 = AnimElem = 5, >= 0 && NumExplod(8640) = 0
+anim = 8640
+id = 8640
+pos = 85,-65
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2525, 6.4]
+type = RemoveExplod
+trigger1 = AnimElem = 5, = 45
+id = 8640
+
+[State 2525, 6.5]
+type = Explod
+trigger1 = AnimElem = 6
+anim = 8610
+id = 8610
+pos = 100,-60
+postype = p1
+sprpriority = 100
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2525, 6.6]
+type = Explod
+trigger1 = AnimElem = 6
+anim = 4520
+id = 4520
+pos = -10,-75
+postype = p1
+sprpriority = 4
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 2525, 7]
+type = HitDef
+trigger1 = AnimElem = 6
+attr = S, SA
+damage = 120,12
+getpower = 48,8
+givepower = 48,16
+animtype = Heavy
+guardflag = HA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 10,4
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,-90
+hitsound   = S815,1
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -3,-9
+air.type = Low
+air.velocity = -3,-9
+air.fall = 1
+fall = 1
+fall.recover = 0
+fall.envshake.time = 20
+fall.envshake.ampl = -8
+palfx.time = 80
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 2525, 8]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8600
+id = 8600
+postype = p2
+pos = 0,-30
+ownpal = 1
+sprpriority = 99
+bindtime = -1
+ignorehitpause = 1
+
+[State 2525, 9]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8600
+id = 8601
+postype = p2
+pos = -20,-60
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+
+[State 2525, 10]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1

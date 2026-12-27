@@ -1,0 +1,5998 @@
+;===========================================================================
+;========================_____________________________======================
+;========================|                           |======================
+;========================| STREET FIGHTER - SPEC OPS |======================
+;========================|                           |======================
+;========================|       SEVIL NAHTE         |======================
+;========================|___________________________|======================
+;===========================================================================
+;===========================================================================
+
+;------------------------------________________-----------------------------
+;-----------------------------|                |----------------------------
+;-----------------------------|   List States  |----------------------------
+;-----------------------------|________________|----------------------------
+
+; [1000-1031]	- Psycho Shot
+; [1050-1077]	- Air Psycho Shot
+; [1200-1225]	- Psycho Field
+; [1300-1325]	- Psycho Crusher
+; [1350-1370]	- Air Psycho Crusher
+; [1400-1420]	- Psycho Barrier
+; [1450-1470]	- Air Psycho Barrier
+; [1500-1523]	- Darkness Smasher
+; [1600-1625]	- Somersault Skull Diver or Air Somersault Skull Diver
+
+;------------------------------________________-----------------------------
+;-----------------------------|                |----------------------------
+;-----------------------------| Special Attack |----------------------------
+;-----------------------------|________________|----------------------------
+
+;---------------------------------------------------------------------------
+;------------------------------- Psycho Shot --------------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Psycho Shot - Attack
+
+[Statedef 1000]
+type    = S
+movetype= A
+physics = S
+juggle  = 4
+poweradd= 40
+ctrl = 0
+velset = 0,0
+anim = 1000
+sprpriority = 2
+
+[State 1000, 1]
+type = Width
+trigger1 = AnimElem = 4
+value = 15
+
+[State 1000, 2]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1000,0
+channel = 0
+
+[State 1000, 3]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1000,1
+channel = 1
+
+[State 1000, 4.1]
+type = Projectile
+trigger1 = AnimElem = 4, = 0
+trigger1 = P2BodyDist X > 90
+projid = 1000
+projanim = 1005
+projhitanim = 1006
+velocity = 4,0
+projsprpriority = 3
+projpriority = 4
+postype = P1
+projhits = 2
+offset = 50,-70
+attr = S, SP
+damage    = 40,4
+getpower = 13,3
+givepower = 13,4
+animtype  = Heavy
+hitflag = MAF
+guardflag = MA
+priority = 4, Hit
+pausetime = 0,10
+guard.pausetime = 0,8
+sparkno = S8003
+guard.sparkno = S8007
+sparkxy = 0,0
+hitsound   = S1000,2
+guardsound = S0,1
+envshake.time = 5
+envshake.ampl = 3
+fall.envshake.time = 5
+fall.envshake.ampl = -3
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -5
+air.velocity = -4,-3
+air.fall = 1
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1000, 4.2]
+type = Projectile
+trigger1 = AnimElem = 4, = 0
+trigger1 = P2BodyDist X <= 90
+projid = 1005
+projanim = 1005
+projhitanim = 1006
+projsprpriority = 3
+projpriority = 4
+postype = P1
+projhits = 2
+offset = 50,-70
+velocity = 4,0
+attr = S, SP
+damage    = 45,5
+getpower = 17,3
+givepower = 17,6
+animtype  = Heavy
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 0,10
+guard.pausetime = 0,8
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = 0,0
+hitsound   = S1000,2
+guardsound = S0,1
+envshake.time = 5
+envshake.ampl = 3
+fall.envshake.time = 5
+fall.envshake.ampl = -3
+ground.type = High
+ground.slidetime = 20
+ground.hittime  = 20
+ground.velocity = -10,-6
+air.velocity = -10,-4
+air.animtype = Back
+air.juggle = 5
+fall = 1
+fall.recover = 0
+air.fall = 1
+palfx.time = 80
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1000, 5]
+type = Explod
+anim = 8006
+trigger1 = ProjHit = 1
+postype = P2
+pos = 10,-63
+scale = 0.9,0.9
+ownpal = 1
+sprpriority = 4 
+persistent = 0
+
+[State 1000, 6.1]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1000, 6.2]
+type = Explod
+trigger1 = Time = 0
+anim = 1001
+id = 1001
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1000, 7]
+type = Helper
+trigger1 = AnimElem = 4, = 1
+helpertype = Normal
+name = "Dust Trail"
+postype = P1
+pos = 20,10
+stateno = 1030
+ownpal = 1
+
+[State 1000, 8]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Medium Psycho Shot - Attack
+
+[Statedef 1010]
+type    = S
+movetype= A
+physics = S
+juggle  = 0
+poweradd= 45
+ctrl = 0
+velset = 0,0
+anim = 1000
+sprpriority = 2
+
+[State 1010, 1]
+type = Width
+trigger1 = AnimElem = 4
+value = 15
+
+[State 1010, 2]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1000,0
+channel = 0
+
+[State 1010, 3]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1000,1
+channel = 1
+
+[State 1010, 4.1]
+type = Projectile
+trigger1 = AnimElem = 4, = 0
+trigger1 = P2BodyDist X > 100
+projid = 1010
+projanim = 1005
+projhitanim = 1006
+projsprpriority = 3
+projpriority = 4
+postype = P1
+projhits = 2
+offset = 50,-70
+velocity = 5,0
+attr = S, SP
+damage    = 45,5
+getpower = 15,3
+givepower = 15,5
+animtype  = Heavy
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 0,10
+guard.pausetime = 0,8
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = 0,0
+hitsound   = S1000,2
+guardsound = S0,1
+envshake.time = 10
+envshake.ampl = 5
+fall.envshake.time = 5
+fall.envshake.ampl = -3
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -5
+air.type = Low
+air.velocity = -4,-3
+air.fall = 1
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1010, 4.2]
+type = Projectile
+trigger1 = AnimElem = 4, = 0
+trigger1 = P2BodyDist X <= 100
+projid = 1015
+projanim = 1005
+projhitanim = 1006
+projsprpriority = 3
+projpriority = 4
+postype = P1
+projhits = 2
+offset = 50,-70
+velocity = 5,0
+attr = S, SP
+damage    = 50,5
+getpower = 19,4
+givepower = 19,6
+animtype  = Heavy
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 0,10
+guard.pausetime = 0,8
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = 0,0
+hitsound   = S1000,2
+guardsound = S0,1
+envshake.time = 10
+envshake.ampl = 5
+fall.envshake.time = 5
+fall.envshake.ampl = -3
+ground.type = High
+ground.slidetime = 20
+ground.hittime  = 20
+ground.velocity = -11,-6.5
+air.velocity = -11,-4.5
+air.animtype = Back
+air.juggle = 5
+fall = 1
+fall.recover = 0
+air.fall = 1
+palfx.time = 80
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1010, 5]
+type = Explod
+anim = 8006
+trigger1 = ProjHit = 1
+postype = P2
+pos = 10,-63
+scale = 0.9,0.9
+ownpal = 1
+sprpriority = 4 
+persistent = 0
+
+[State 1010, 6.1]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1010, 6.2]
+type = Explod
+trigger1 = Time = 0
+anim = 1001
+id = 1001
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1010, 7]
+type = Helper
+trigger1 = AnimElem = 4, = 1
+helpertype = Normal
+name = "Dust Trail"
+postype = P1
+pos = 20,10
+stateno = 1030
+ownpal = 1
+
+[State 1010, 8]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Heavy Psycho Shot - Attack
+
+[Statedef 1020]
+type    = S
+movetype= A
+physics = S
+juggle  = 0
+poweradd= 50
+ctrl = 0
+velset = 0,0
+anim = 1000
+sprpriority = 2
+
+[State 1020, 1]
+type = Width
+trigger1 = AnimElem = 4
+value = 15
+
+[State 1020, 2]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1000,0
+channel = 0
+
+[State 1020, 3]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1000,1
+channel = 1
+
+[State 1020, 4.1]
+type = Projectile
+trigger1 = AnimElem = 4, = 0
+trigger1 = P2BodyDist X > 110
+projid = 1020
+projanim = 1005
+projhitanim = 1006
+projsprpriority = 3
+projpriority = 4
+postype = P1
+projhits = 2
+offset = 50,-70
+velocity = 6,0
+attr = S, SP
+damage    = 50,5
+getpower = 17,4
+givepower = 17,6
+animtype  = Heavy
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 0,10
+guard.pausetime = 0,8
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = 0,0
+hitsound   = S1000,2
+guardsound = S0,1
+envshake.time = 15
+envshake.ampl = 7
+fall.envshake.time = 5
+fall.envshake.ampl = -3
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -5
+air.type = Low
+air.velocity = -4,-3
+air.fall = 1
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1020, 4.2]
+type = Projectile
+trigger1 = AnimElem = 4, = 0
+trigger1 = P2BodyDist X <= 110
+projid = 1025
+projanim = 1005
+projhitanim = 1006
+projsprpriority = 3
+projpriority = 4
+postype = P1
+projhits = 2
+offset = 50,-70
+velocity = 6,0
+attr = S, SP
+damage    = 55,6
+getpower = 21,4
+givepower = 21,7
+animtype  = Heavy
+guardflag = MA
+hitflag = MAF
+priority = 4, Hit
+pausetime = 0,10
+guard.pausetime = 0,8
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = 0,0
+hitsound   = S1000,2
+guardsound = S0,1
+envshake.time = 15
+envshake.ampl = 7
+fall.envshake.time = 5
+fall.envshake.ampl = -3
+ground.type = High
+ground.slidetime = 20
+ground.hittime  = 20
+ground.velocity = -12,-7
+air.velocity = -12,-5
+air.animtype = Back
+air.juggle = 5
+fall = 1
+fal.recover = 0
+air.fall = 1
+palfx.time = 80
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1020, 5]
+type = Explod
+anim = 8006
+trigger1 = ProjHit = 1
+postype = P2
+pos = 10,-63
+scale = 0.9,0.9
+ownpal = 1
+sprpriority = 4 
+persistent = 0
+
+[State 1020, 6.1]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1020, 6.2]
+type = Explod
+trigger1 = Time = 0
+anim = 1001
+id = 1001
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1020, 7]
+type = Helper
+trigger1 = AnimElem = 4, = 1
+helpertype = Normal
+name = "Dust Trail"
+postype = P1
+pos = 20,10
+stateno = 1030
+ownpal = 1
+
+[State 1020, 8]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; All Psycho Shot - Dust Trail
+
+[Statedef 1030]
+type = C
+movetype = I
+ctrl = 0
+anim = 8505
+sprpriority = 5
+
+[State 1030, 1]
+type = Assertspecial
+trigger1 = 1
+flag = noshadow
+
+[State 1030, 2]
+type = VelSet
+trigger1 = Time = 0
+trigger1 = parent, StateNo = 1000
+x = 4
+
+[State 1030, 3]
+type = VelSet
+trigger1 = Time = 0
+trigger1 = parent, StateNo = 1010
+x = 5
+
+[State 1030, 4]
+type = VelSet
+trigger1 = Time = 0
+trigger1 = parent, StateNo = 1020
+x = 6
+
+[State 1030, 5]
+type = ChangeState
+trigger1 = parent, Var(50) = 1
+trigger2 = FrontEdgeBodyDist <= -100
+value = 1031
+
+;---------------------------------------------------------------------------
+; All Psycho Shot - Dust Trail End
+
+[Statedef 1031]
+type = C
+movetype = I
+ctrl = 0
+anim = 8506
+velset = 1,0
+sprpriority = 5
+
+[State 1031, 1]
+type = VelSet
+trigger1 = 1
+x = 1
+
+[State 1031, 2]
+type = Assertspecial
+trigger1 = 1
+flag = noshadow
+
+[State 1031, 3]
+type = DestroySelf
+trigger1 = AnimTime = 0
+
+;---------------------------------------------------------------------------
+;---------------------------- Air Psycho Shot ------------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Air Psycho Shot - Attack
+
+[Statedef 1050]
+type    = A
+movetype= A
+physics = N
+juggle  = 0
+velset = 0,0
+poweradd= 35
+ctrl = 0
+anim = 1050
+sprpriority = 2
+
+[State 1050, 1]
+type = Width
+trigger1 = AnimElem = 4
+value = 15
+
+[State 1050, 2]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1000,0
+channel = 0
+
+[State 1050, 3]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1000,1
+channel = 1
+
+[State 1050, 4.1]
+type = Helper
+trigger1 = AnimElem = 4
+trigger1 = P2BodyDist X > 90
+helpertype = Normal
+id = 1055
+name = "shot"
+postype = p1
+pos = 50,-50
+stateno = 1055
+ownpal = 1
+
+[State 1050, 4.2]
+type = Helper
+trigger1 = AnimElem = 4
+trigger1 = P2BodyDist X <= 90
+helpertype = Normal
+id = 1058
+name = "shot"
+postype = p1
+pos = 50,-50
+stateno = 1055
+ownpal = 1
+
+[State 1050, 6]
+type = Explod
+trigger1 = Time = 0
+anim = 1001
+id = 1001
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1070, 7]
+type = VelAdd
+trigger1 = AnimElem = 7, >= 0
+y = 0.47
+
+[State 1050, 8.1]
+type = ChangeState
+trigger1 = AnimElem = 7, >= 0 && Pos Y >= 0
+value = 1071
+ctrl = 0
+
+[State 1050, 8.2]
+type = ChangeState
+trigger1 = AnimElem = 7, = 0 && Var(14) = 1
+value = 730
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Light Air Psycho Shot - Helper Projectile
+
+[Statedef 1055]
+type    = A
+movetype= A
+physics = N
+ctrl = 0
+anim = 1055
+sprpriority = 3
+
+[State 1055, 1.1]
+type = VelSet
+trigger1 = Time = 0
+x = 3
+
+[State 1055, 1.2]
+type = VelAdd
+trigger1 = Time >= 0
+y = 0.2
+
+[State 1055, 2]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+
+[State 1055, 3.1]
+type = HitDef
+triggerall = IsHelper(1055)
+trigger1 = Time >= 0
+attr = A, SP
+numhits = 2
+damage    = 70,7
+getpower = 24,6
+givepower = 24,8
+animtype  = Heavy
+guardflag = MA
+hitflag = MAFD
+priority = 4, Hit
+pausetime = 0,10
+guard.pausetime = 0,8
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = 0,0
+hitsound   = S1000,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -5
+air.type = Low
+air.velocity = -4,-3
+air.fall = 1
+envshake.time = 5
+envshake.ampl = 3
+fall.envshake.time = 5
+fall.envshake.ampl = -3
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1055, 3.2]
+type = HitDef
+triggerall = IsHelper(1058)
+trigger1 = Time >= 0
+attr = A, SP
+numhits = 2
+damage    = 80,8
+getpower = 32,10
+givepower = 32,12
+animtype  = Heavy
+guardflag = MA
+hitflag = MAFD
+priority = 4, Hit
+pausetime = 0,10
+guard.pausetime = 0,8
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = 0,0
+hitsound   = S1000,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 20
+ground.hittime  = 20
+ground.velocity = -8
+air.velocity = -6,-2
+air.animtype = Back
+air.juggle = 3
+air.fall = 1
+fall = 1
+fall.recover = 0
+envshake.time = 5
+envshake.ampl = 3
+fall.envshake.time = 5
+fall.envshake.ampl = -3
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1055, 4.1]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+id = 8600
+anim = 8603
+postype = p2
+pos = 0,-30
+supermove = 1
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1055, 4.2]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+id = 8601
+anim = 8603
+postype = p2
+pos = -20,-60
+supermove = 1
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1055, 5.1]
+type = HitBy
+trigger1 = 1
+value = SCA, NP, SP, HP
+
+[State 1055, 5.2]
+type = HitOverride
+trigger1 = Time = 0
+slot = 0
+time = -1
+attr = SCA, AA, AT, AP, NA, NP, HP, NT, HT
+stateno = 1056
+
+[State 1055, 6.1]
+type = ChangeState
+trigger1 = MoveContact = 1
+trigger2 = MoveType = H
+trigger3 = Time >= 200
+value = 1056
+
+[State 1055, 6.2]
+type = ChangeState
+trigger1 = !MoveContact
+trigger1 = Pos Y >= 0
+value = 1057
+
+;---------------------------------------------------------------------------
+; All Air Psycho Shot - Helper Explode
+
+[Statedef 1056]
+type    = S
+movetype= I
+physics = N
+ctrl = 0
+anim = 1056
+velset = 0,0
+
+[State 1456, 2]
+type = DestroySelf
+trigger1 = AnimTime = 0
+
+;---------------------------------------------------------------------------
+; Light Air Psycho Shot - Helper Ground Explode
+
+[Statedef 1057]
+type    = S
+movetype= A
+physics = N
+ctrl = 0
+anim = 1057
+velset = 0,0
+
+[State 1057, 1]
+type = Explod
+anim = 8500
+trigger1 = Time = 0
+postype = P1
+pos = 0,2
+ownpal = 1
+scale = 0.6,0.6
+
+[State 1057, 2]
+type = PlaySnd
+trigger1 = Time = 0
+value = 1057,1
+channel = 1
+
+[State 1057, 3]
+type = EnvShake
+trigger1 = Time = 0
+time = 10
+ampl = -5
+
+[State 1057, 4]
+type = HitDef
+trigger1 = Time = 0
+attr = S, SA
+numhits = 2
+damage = 70,7
+getpower = 24,6
+givepower = 24,8
+animtype = Heavy
+guardflag = H
+hitflag = MAFD
+priority = 4, Hit
+pausetime = 0,12
+guard.sparkno = S8007
+sparkno = S8002
+sparkxy = 20,-60
+hitsound = S1,2
+guardsound = S0,1
+ground.type = Low
+ground.slidetime = 15
+ground.hittime  = 15
+ground.velocity = -5,-3
+air.velocity = -3,-3
+fall = 1
+air.fall = 1
+envshake.time = 7
+envshake.ampl = 4
+palfx.time = 50
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1057, 5]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+id = 8600
+anim = 8603
+postype = p2
+pos = 0,-30
+supermove = 1
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1057, 6]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+id = 8601
+anim = 8603
+postype = p2
+pos = -20,-60
+supermove = 1
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1057, 7]
+type = DestroySelf
+trigger1 = AnimTime = 0
+
+;---------------------------------------------------------------------------
+; Medium Air Psycho Shot - Attack
+
+[Statedef 1060]
+type    = A
+movetype= A
+physics = N
+juggle  = 0
+velset = 0,0
+poweradd= 40
+ctrl = 0
+anim = 1050
+sprpriority = 2
+
+[State 1060, 1]
+type = Width
+trigger1 = AnimElem = 4
+value = 15
+
+[State 1060, 2]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1000,0
+channel = 0
+
+[State 1060, 3]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1000,1
+channel = 1
+
+[State 1060, 4.1]
+type = Helper
+trigger1 = AnimElem = 4
+trigger1 = P2BodyDist X > 100
+helpertype = Normal
+id = 1055
+name = "shot"
+postype = p1
+pos = 50,-50
+stateno = 1065
+ownpal = 1
+
+[State 1060, 4.2]
+type = Helper
+trigger1 = AnimElem = 4
+trigger1 = P2BodyDist X <= 100
+helpertype = Normal
+id = 1058
+name = "shot"
+postype = p1
+pos = 50,-50
+stateno = 1065
+ownpal = 1
+
+[State 1060, 6]
+type = Explod
+trigger1 = Time = 0
+anim = 1001
+id = 1001
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1060, 7]
+type = VelAdd
+trigger1 = AnimElem = 7, >= 0
+y = 0.47
+
+[State 1060, 8.1]
+type = ChangeState
+trigger1 = AnimElem = 7, >= 0 && Pos Y >= 0
+value = 1071
+ctrl = 0
+
+[State 1060, 8.2]
+type = ChangeState
+trigger1 = AnimElem = 7, = 0 && Var(14) = 1
+value = 730
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Medium Air Psycho Shot - Helper Projectile
+
+[Statedef 1065]
+type    = A
+movetype= A
+physics = N
+ctrl = 0
+anim = 1055
+sprpriority = 3
+
+[State 1065, 1.1]
+type = VelSet
+trigger1 = Time = 0
+x = 4.5
+
+[State 1065, 1.2]
+type = VelAdd
+trigger1 = Time >= 0
+y = 0.2
+
+[State 1065, 2]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+
+[State 1065, 3.1]
+type = HitDef
+triggerall = IsHelper(1055)
+trigger1 = Time >= 0
+attr = A, SP
+numhits = 2
+damage    = 80,8
+getpower = 26,6
+givepower = 26,8
+animtype  = Heavy
+guardflag = MA
+hitflag = MAFD
+priority = 4, Hit
+pausetime = 0,10
+guard.pausetime = 0,8
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = 0,0
+hitsound   = S1000,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -5
+air.type = Low
+air.velocity = -4,-3
+air.fall = 1
+envshake.time = 5
+envshake.ampl = 3
+fall.envshake.time = 5
+fall.envshake.ampl = -3
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1065, 3.2]
+type = HitDef
+triggerall = IsHelper(1058)
+trigger1 = Time >= 0
+attr = A, SP
+numhits = 2
+damage    = 90,9
+getpower = 34,12
+givepower = 34,12
+animtype  = Heavy
+guardflag = MA
+hitflag = MAFD
+priority = 4, Hit
+pausetime = 0,10
+guard.pausetime = 0,8
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = 0,0
+hitsound   = S1000,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 20
+ground.hittime  = 20
+ground.velocity = -8
+air.velocity = -6,-2
+air.animtype = Back
+air.juggle = 3
+air.fall = 1
+fall = 1
+fall.recover = 0
+envshake.time = 5
+envshake.ampl = 3
+fall.envshake.time = 5
+fall.envshake.ampl = -3
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1065, 4.1]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8602
+id = 8600
+postype = p2
+pos = 0,-30
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+
+[State 1065, 4.2]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8603
+id = 8601
+postype = p2
+pos = -20,-60
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+
+[State 1065, 5.1]
+type = HitBy
+trigger1 = 1
+value = SCA, NP, SP, HP
+
+[State 1065, 5.2]
+type = HitOverride
+trigger1 = Time = 0
+slot = 0
+time = -1
+attr = SCA, AA, AT, AP, NA, NP, HP, NT, HT
+stateno = 1056
+
+[State 1065, 6.1]
+type = ChangeState
+trigger1 = MoveContact = 1
+trigger2 = MoveType = H
+trigger3 = Time >= 200
+value = 1056
+
+[State 1065, 6.2]
+type = ChangeState
+trigger1 = !MoveContact
+trigger1 = Pos Y >= 0
+value = 1067
+
+;---------------------------------------------------------------------------
+; Medium Air Psycho Shot - Helper Ground Explode
+
+[Statedef 1067]
+type    = S
+movetype= A
+physics = N
+ctrl = 0
+anim = 1057
+velset = 0,0
+
+[State 1067, 1]
+type = Explod
+anim = 8500
+trigger1 = Time = 0
+postype = P1
+pos = 0,2
+ownpal = 1
+scale = 0.6,0.6
+
+[State 1067, 2]
+type = PlaySnd
+trigger1 = Time = 0
+value = 1057,1
+channel = 1
+
+[State 1067, 3]
+type = EnvShake
+trigger1 = Time = 0
+time = 10
+ampl = -5
+
+[State 1067, 4]
+type = HitDef
+trigger1 = Time = 0
+attr = S, SA
+numhits = 2
+damage    = 80,8
+getpower = 26,6
+givepower = 26,8
+animtype = Heavy
+guardflag = H
+hitflag = MAFD
+priority = 4, Hit
+pausetime = 0,12
+guard.sparkno = S8007
+sparkno = S8002
+sparkxy = 20,-60
+hitsound = S1,2
+guardsound = S0,1
+ground.type = Low
+ground.slidetime = 15
+ground.hittime  = 15
+ground.velocity = -5,-3
+air.velocity = -3,-3
+fall = 1
+air.fall = 1
+envshake.time = 7
+envshake.ampl = 4
+palfx.time = 50
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1967, 5]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8602
+id = 8600
+postype = p2
+pos = 0,-30
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+
+[State 1067, 6]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8603
+id = 8601
+postype = p2
+pos = -20,-60
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+
+[State 1067, 7]
+type = DestroySelf
+trigger1 = AnimTime = 0
+
+;---------------------------------------------------------------------------
+; Heavy Air Psycho Shot - Attack
+
+[Statedef 1070]
+type    = A
+movetype= A
+physics = N
+juggle  = 0
+velset = 0,0
+poweradd= 45
+ctrl = 0
+anim = 1050
+sprpriority = 2
+
+[State 1070, 1]
+type = Width
+trigger1 = AnimElem = 4
+value = 15
+
+[State 1070, 2]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1000,0
+channel = 0
+
+[State 1070, 3]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1000,1
+channel = 1
+
+[State 1070, 4.1]
+type = Helper
+trigger1 = AnimElem = 4
+trigger1 = P2BodyDist X > 110
+helpertype = Normal
+id = 1055
+name = "shot"
+postype = p1
+pos = 50,-50
+stateno = 1075
+ownpal = 1
+
+[State 1070, 4.2]
+type = Helper
+trigger1 = AnimElem = 4
+trigger1 = P2BodyDist X <= 110
+helpertype = Normal
+id = 1058
+name = "shot"
+postype = p1
+pos = 50,-50
+stateno = 1075
+ownpal = 1
+
+[State 1070, 6]
+type = Explod
+trigger1 = Time = 0
+anim = 1001
+id = 1001
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1070, 7]
+type = VelAdd
+trigger1 = AnimElem = 7, >= 0
+y = 0.47
+
+[State 1070, 8.1]
+type = ChangeState
+trigger1 = AnimElem = 7, >= 0 && Pos Y >= 0
+value = 1071
+ctrl = 0
+
+[State 1070, 8.2]
+type = ChangeState
+trigger1 = AnimElem = 7, = 0 && Var(14) = 1
+value = 730
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; All Air Psycho Shot - Landing
+
+[Statedef 1071]
+type = S
+ctrl = 0
+anim = 47
+
+[State 1071, 1]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 1071, 2]
+type = VelSet
+trigger1 = Time = 0
+x = 0
+y = 0
+
+[State 1071, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Heavy Air Psycho Shot - Helper Projectile
+
+[Statedef 1075]
+type    = A
+movetype= A
+physics = N
+ctrl = 0
+anim = 1055
+sprpriority = 3
+
+[State 1075, 1.1]
+type = VelSet
+trigger1 = Time = 0
+x = 6
+
+[State 1075, 1.2]
+type = VelAdd
+trigger1 = Time >= 0
+y = 0.2
+
+[State 1075, 2]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+
+[State 1075, 3.1]
+type = HitDef
+triggerall = IsHelper(1055)
+trigger1 = Time >= 0
+attr = A, SP
+numhits = 2
+damage    = 90,9
+getpower = 30,6
+givepower = 30,10
+animtype  = Heavy
+guardflag = MA
+hitflag = MAFD
+priority = 4, Hit
+pausetime = 0,10
+guard.pausetime = 0,8
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = 0,0
+hitsound   = S1000,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -5
+air.type = Low
+air.velocity = -4,-3
+air.fall = 1
+envshake.time = 5
+envshake.ampl = 3
+fall.envshake.time = 5
+fall.envshake.ampl = -3
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1075, 3.2]
+type = HitDef
+triggerall = IsHelper(1058)
+trigger1 = Time >= 0
+attr = A, SP
+numhits = 2
+damage    = 100,10
+getpower = 38,8
+givepower = 38,12
+animtype  = Heavy
+guardflag = MA
+hitflag = MAFD
+priority = 4, Hit
+pausetime = 0,10
+guard.pausetime = 0,8
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = 0,0
+hitsound   = S1000,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 20
+ground.hittime  = 20
+ground.velocity = -8
+air.velocity = -6,-2
+air.animtype = Back
+air.juggle = 3
+air.fall = 1
+fall = 1
+fall.recover = 0
+envshake.time = 5
+envshake.ampl = 3
+fall.envshake.time = 5
+fall.envshake.ampl = -3
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1075, 4.1]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8602
+id = 8600
+postype = p2
+pos = 0,-30
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+
+[State 1075, 4.2]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8602
+id = 8601
+postype = p2
+pos = -20,-60
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+
+[State 1075, 5.1]
+type = HitBy
+trigger1 = 1
+value = SCA, NP, SP, HP
+
+[State 1075, 5.2]
+type = HitOverride
+trigger1 = Time = 0
+slot = 0
+time = -1
+attr = SCA, AA, AT, AP, NA, NP, HP, NT, HT
+stateno = 1056
+
+[State 1075, 6.1]
+type = ChangeState
+trigger1 = MoveContact = 1
+trigger2 = MoveType = H
+trigger3 = Time >= 200
+value = 1056
+
+[State 1075, 6.2]
+type = ChangeState
+trigger1 = !MoveContact
+trigger1 = Pos Y >= 0
+value = 1077
+
+;---------------------------------------------------------------------------
+; Heavy Air Psycho Shot - Helper Ground Explode
+
+[Statedef 1077]
+type    = S
+movetype= A
+physics = N
+ctrl = 0
+anim = 1057
+velset = 0,0
+
+[State 1077, 1]
+type = Explod
+anim = 8500
+trigger1 = Time = 0
+postype = P1
+pos = 0,2
+ownpal = 1
+scale = 0.6,0.6
+
+[State 1077, 2]
+type = PlaySnd
+trigger1 = Time = 0
+value = 1057,1
+channel = 1
+
+[State 1077, 3]
+type = EnvShake
+trigger1 = Time = 0
+time = 10
+ampl = -5
+
+[State 1077, 4]
+type = HitDef
+trigger1 = Time = 0
+attr = S, SA
+numhits = 2
+damage    = 90,9
+getpower = 30,6
+givepower = 30,10
+animtype = Heavy
+guardflag = H
+hitflag = MAFD
+priority = 4, Hit
+pausetime = 0,12
+guard.sparkno = S8007
+sparkno = S8002
+sparkxy = 20,-60
+hitsound = S1,2
+guardsound = S0,1
+ground.type = Low
+ground.slidetime = 15
+ground.hittime  = 15
+ground.velocity = -5,-3
+air.velocity = -3,-3
+fall = 1
+air.fall = 1
+envshake.time = 7
+envshake.ampl = 4
+palfx.time = 50
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1077, 5]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8602
+id = 8600
+postype = p2
+pos = 0,-30
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+
+[State 1077, 6]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8602
+id = 8601
+postype = p2
+pos = -20,-60
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+
+[State 1077, 7]
+type = DestroySelf
+trigger1 = AnimTime = 0
+
+;---------------------------------------------------------------------------
+;------------------------------ Psycho Field -------------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Psycho Field - Attack
+
+[Statedef 1200]
+type    = S
+movetype= A
+physics = S
+juggle  = 4
+poweradd= 68
+ctrl = 0
+velset = 0,0
+anim = 1200
+sprpriority = 2
+
+[State 1200, 1]
+type = Width
+trigger1 = Time >= 0
+value = 40
+
+[State 1200, 2]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1200,0
+channel = 0
+
+[State 1200, 3]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1200,2
+channel = 1
+
+[State 1200, 4]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1200, 5]
+type = Helper
+trigger1 = AnimElem = 4
+helpertype = Normal
+id = 1205
+name = "field"
+postype = p1
+pos = 75,-70
+stateno = 1205
+ownpal = 1
+
+[State 1200, 6]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Light Psycho Field - Helper Projectile
+
+[Statedef 1205]
+type = S
+movetype = A
+ctrl = 0
+anim = 1205
+sprpriority = 5
+
+[State 1205, 1.1]
+type = VelSet
+trigger1 = Time = 0
+x = 0
+
+[State 1205, 1.2]
+type = VelSet
+trigger1 = Time = 12
+x = 2
+
+[State 1205, 2]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+
+[State 1205, 3]
+type = ChangeState
+trigger1 = Time = 30
+value = 1206
+
+;---------------------------------------------------------------------------
+; All Psycho Field - Helper Projectile Exploding
+
+[Statedef 1206]
+type = S
+movetype = A
+ctrl = 0
+anim = 1206
+sprpriority = 3
+velset = 0,0
+
+[State 1206, 1]
+type = PlaySnd
+trigger1 = Time = 0
+value = 1200,1
+channel = 1
+
+[State 1206, 2.1]
+type = Projectile
+trigger1 = Time = 0
+projid = 1015
+projanim = 1207
+projhitanim = -1
+projremanim = 1208
+projremove = 0
+projremovetime = 15
+velocity = 0,-2
+projsprpriority = 3
+projpriority = 4
+postype = P1
+projhits = 3
+projmisstime = 2
+offset = 0,0
+attr = S, SP
+damage = 15,2
+getpower = 5,1
+givepower = 5,2
+animtype  = Heavy
+hitflag = MAF
+guardflag = MA
+priority = 4, Hit
+pausetime = 2,10
+guard.pausetime = 2,8
+sparkno = S8003
+guard.sparkno = S8007
+sparkxy = 0,0
+hitsound   = S1,2
+guardsound = S0,1
+envshake.time = 5
+envshake.ampl = 3
+fall.envshake.time = 5
+fall.envshake.ampl = -3
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -5
+air.velocity = -4,-3
+air.fall = 1
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1206, 2.2]
+type = Projectile
+trigger1 = Time = 1
+projid = 1020
+projanim = 1207
+projhitanim = -1
+projremanim = 1208
+projremove = 0
+projremovetime = 15
+velocity = -1.44,1.44
+projsprpriority = 3
+projpriority = 4
+postype = P1
+projhits = 3
+projmisstime = 2
+offset = 0,0
+attr = S, SP
+damage = 15,2
+getpower = 5,1
+givepower = 5,2
+animtype  = Heavy
+hitflag = MAF
+guardflag = MA
+priority = 4, Hit
+pausetime = 2,10
+guard.pausetime = 2,8
+sparkno = S8003
+guard.sparkno = S8007
+sparkxy = 0,0
+hitsound   = S1,2
+guardsound = S0,1
+envshake.time = 5
+envshake.ampl = 3
+fall.envshake.time = 5
+fall.envshake.ampl = -3
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -5
+air.velocity = -4,-3
+air.fall = 1
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1206, 2.3]
+type = Projectile
+trigger1 = Time = 2
+projid = 1025
+projanim = 1207
+projhitanim = -1
+projremanim = 1208
+projremove = 0
+projremovetime = 15
+velocity = 1.44,1.44
+projsprpriority = 3
+projpriority = 4
+postype = P1
+projhits = 3
+projmisstime = 2
+offset = 0,0
+attr = S, SP
+damage = 15,2
+getpower = 5,1
+givepower = 5,2
+animtype  = Heavy
+hitflag = MAF
+guardflag = MA
+priority = 4, Hit
+pausetime = 2,10
+guard.pausetime = 2,8
+sparkno = S8003
+guard.sparkno = S8007
+sparkxy = 0,0
+hitsound   = S1,2
+guardsound = S0,1
+envshake.time = 5
+envshake.ampl = 3
+fall.envshake.time = 5
+fall.envshake.ampl = -3
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -5
+air.velocity = -4,-3
+air.fall = 1
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1206, 3]
+type = DestroySelf
+trigger1 = AnimTime = 0
+
+;---------------------------------------------------------------------------
+; Medium Psycho Field - Attack
+
+[Statedef 1210]
+type    = S
+movetype= A
+physics = S
+juggle  = 4
+poweradd= 68
+ctrl = 0
+velset = 0,0
+anim = 1200
+sprpriority = 2
+
+[State 1210, 1]
+type = Width
+trigger1 = Time >= 0
+value = 40
+
+[State 1210, 2]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1200,0
+channel = 0
+
+[State 1210, 3]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1200,2
+channel = 1
+
+[State 1210, 4]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1210, 5]
+type = Helper
+trigger1 = AnimElem = 4
+helpertype = Normal
+id = 1205
+name = "field"
+postype = p1
+pos = 75,-70
+stateno = 1215
+ownpal = 1
+
+[State 1210, 6]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Medium Psycho Field - Helper Projectile
+
+[Statedef 1215]
+type = S
+movetype = A
+ctrl = 0
+anim = 1205
+sprpriority = 5
+
+[State 1215, 1.1]
+type = VelSet
+trigger1 = Time = 0
+x = 0
+
+[State 1215, 1.2]
+type = VelSet
+trigger1 = Time = 12
+x = 2
+
+[State 1215, 2]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+
+[State 1215, 3]
+type = ChangeState
+trigger1 = Time = 55
+value = 1206
+
+;---------------------------------------------------------------------------
+; Heavy Psycho Field - Attack
+
+[Statedef 1220]
+type    = S
+movetype= A
+physics = S
+juggle  = 4
+poweradd= 68
+ctrl = 0
+velset = 0,0
+anim = 1200
+sprpriority = 2
+
+[State 1220, 1]
+type = Width
+trigger1 = Time >= 0
+value = 40
+
+[State 1220, 2]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1200,0
+channel = 0
+
+[State 1220, 3]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1200,2
+channel = 1
+
+[State 1220, 4]
+type = Explod
+trigger1 = AnimElem = 3
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1220, 5]
+type = Helper
+trigger1 = AnimElem = 4
+helpertype = Normal
+id = 1205
+name = "field"
+postype = p1
+pos = 75,-70
+stateno = 1225
+ownpal = 1
+
+[State 1220, 6]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Heavy Psycho Field - Helper Projectile
+
+[Statedef 1225]
+type = S
+movetype = A
+ctrl = 0
+anim = 1205
+sprpriority = 5
+
+[State 1225, 1.1]
+type = VelSet
+trigger1 = Time = 0
+x = 0
+
+[State 1225, 1.2]
+type = VelSet
+trigger1 = Time = 12
+x = 2
+
+[State 1225, 2]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+
+[State 1225, 3]
+type = ChangeState
+trigger1 = Time = 80
+value = 1206
+
+;---------------------------------------------------------------------------
+;----------------------------- Psycho Crusher ------------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Psycho Crusher - Start
+
+[Statedef 1300]
+type = S
+movetype = A
+physics = S
+anim = 1300
+velset = 0,0
+ctrl = 0
+poweradd = 45
+juggle = 3
+
+[State 1300, 1]
+type = PlaySnd
+trigger1 = Animelem = 3
+value = 1300, 0
+channel = 0
+
+[State 1300, 2]
+type = Explod
+trigger1 = Time = 0
+trigger2 = AnimElem = 1, >= 0 && AnimElem = 1, < 2
+trigger3 = AnimElem = 2, >= 0 && AnimElem = 2, < 4
+anim = ifelse (Time = 0, 1301, ifelse ((AnimElem = 1, >= 0 && AnimElem = 1, < 2), 1302, 1303))
+id = 1300
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1300, 3] 
+type = Explod
+trigger1 = AnimElem = 2
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1300, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1305
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Light Psycho Crusher - Air Attack
+
+[Statedef 1305]
+type    = A
+movetype= A
+physics = N
+anim = 1305
+velset = 7.5,0
+ctrl = 0
+
+[State 1305, 1.1]
+type = PlayerPush
+trigger1 = Time >= 0
+value = 0
+
+[State 1305, 1.2]
+type = NotHitBy
+trigger1 = Time >= 0
+value = SCA
+
+[State 1305, 2]
+type = PlaySnd
+trigger1 = Animelem = 1
+trigger2 = Animelem = 6
+trigger3 = Animelem = 11
+trigger4 = Animelem = 16
+value = 1300, 1
+channel = 1
+ignorehitpause = 1
+
+[state 1305, 3]
+type = HitDef
+trigger1 = AnimElem = 4
+trigger2 = AnimElem = 10
+trigger3 = AnimElem = 16
+attr = A, SA
+animtype  = Medium
+damage = floor(30/(1+(Var(32)/5.0))),3
+getpower = 10,2
+givepower = 10,3
+guardflag = MA
+hitflag = MAF
+pausetime = 0,4
+sparkno = s8003
+guard.sparkno = s8007 
+sparkxy = -10,-70
+hitsound   = s1,2
+guardsound = s0,1
+ground.type = High
+ground.slidetime = 10
+ground.hittime  = 20
+ground.velocity = -2,-2
+air.velocity = -2, -1.5
+air.juggle = 5
+fall = 1
+fall.recover = 0
+envshake.time = 5
+envshake.ampl = 3
+fall.envshake.time = 10
+fall.envshake.ampl = -5
+palfx.time = 60
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1305, 4.1]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+id = 8600
+anim = 8600
+postype = p2
+pos = 10,-30
+supermove = 1
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1305, 4.2]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+id = 8601
+anim = 8600
+postype = p2
+pos = 30,-60
+supermove = 1
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1305, 5]
+type = AfterImage
+trigger1 = Time = 0
+time = 32
+length = 20
+PalBright = 0,0,0
+PalContrast = 128,128,128
+PalAdd = 0,0,0
+PalMul = 1,1,1
+FrameGap = 3
+trans = add1
+ignorehitpause = 1
+
+[State 1305, 6]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = ifelse(Var(14) = 1, 730, 1306)
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; All Psycho Crusher - End
+
+[Statedef 1306]
+type    = A
+movetype= A
+physics = N
+anim = 1306
+ctrl = 0
+
+[state 1306, 1]
+type = PosAdd
+trigger1 = Time = 0
+x = 65
+
+[state 1306, 2]
+type = VelAdd
+trigger1 = Time >= 0
+x = -0.2
+
+[state 1306, 3]
+type = Velset
+trigger1 = Vel X <= 0
+x = 0
+
+[State 1306, 4]
+type = VelAdd
+trigger1 = AnimElem = 1, >= 0
+y = 0.47
+
+[State 1306, 5]
+type = ChangeState
+trigger1 = AnimElem = 1, >= 0 && Pos Y >= 0
+value = 1307
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; All Psycho Crusher - Landing
+
+[Statedef 1307]
+type = S
+ctrl = 0
+anim = 47
+
+[State 1307, 1]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 1307, 2]
+type = VelSet
+trigger1 = Time = 0
+x = 0
+y = 0
+
+[State 1307, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Medium Psycho Crusher - Start
+
+[Statedef 1310]
+type = S
+movetype = A
+physics = S
+anim = 1300
+velset = 0,0
+ctrl = 0
+poweradd = 54
+juggle = 3
+
+[State 1310, 1]
+type = PlaySnd
+trigger1 = Animelem = 3
+value = 1300, 0
+channel = 0
+
+[State 1310, 2]
+type = Explod
+trigger1 = Time = 0
+trigger2 = AnimElem = 1, >= 0 && AnimElem = 1, < 2
+trigger3 = AnimElem = 2, >= 0 && AnimElem = 2, < 4
+anim = ifelse (Time = 0, 1301, ifelse ((AnimElem = 1, >= 0 && AnimElem = 1, < 2), 1302, 1303))
+id = 1300
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1310, 3] 
+type = Explod
+trigger1 = AnimElem = 2
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1310, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1315
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Medium Psycho Crusher - Air Attack
+
+[Statedef 1315]
+type    = A
+movetype= A
+physics = N
+anim = 1305
+velset = 10,0
+ctrl = 0
+
+[State 1315, 1.1]
+type = PlayerPush
+trigger1 = Time >= 0
+value = 0
+
+[State 1315, 1.2]
+type = NotHitBy
+trigger1 = Time >= 0
+value = SCA
+
+[State 1315, 2]
+type = PlaySnd
+trigger1 = Animelem = 1
+trigger2 = Animelem = 6
+trigger3 = Animelem = 11
+trigger4 = Animelem = 16
+value = 1300, 1
+channel = 1
+ignorehitpause = 1
+
+[state 1315, 3]
+type = HitDef
+trigger1 = AnimElem = 4
+trigger2 = AnimElem = 10
+trigger3 = AnimElem = 16
+attr = A, SA
+animtype  = Medium
+damage = floor(35/(1+(Var(32)/5.0))),4
+getpower = 12,3
+givepower = 12,4
+guardflag = MA
+hitflag = MAF
+pausetime = 0,4
+sparkno = s8003
+guard.sparkno = s8007 
+sparkxy = -10,-70
+hitsound   = s1,2
+guardsound = s0,1
+ground.type = High
+ground.slidetime = 10
+ground.hittime  = 20
+ground.velocity = -2,-2
+air.velocity = -2, -1.5
+air.juggle = 5
+fall = 1
+fall.recover = 0
+envshake.time = 10
+envshake.ampl = 5
+fall.envshake.time = 10
+fall.envshake.ampl = -5
+palfx.time = 60
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1315, 4.1]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+id = 8600
+anim = 8600
+postype = p2
+pos = 10,-30
+supermove = 1
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1315, 4.2]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+id = 8601
+anim = 8600
+postype = p2
+pos = 30,-60
+supermove = 1
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1315, 5]
+type = AfterImage
+trigger1 = Time = 0
+time = 32
+length = 20
+PalBright = 0,0,0
+PalContrast = 128,128,128
+PalAdd = 0,0,0
+PalMul = 1,1,1
+FrameGap = 3
+trans = add1
+ignorehitpause = 1
+
+[State 1315, 6]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = ifelse(Var(14) = 1, 730, 1306)
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Heavy Psycho Crusher - Start
+
+[Statedef 1320]
+type = S
+movetype = A
+physics = S
+anim = 1300
+velset = 0,0
+ctrl = 0
+poweradd = 60
+juggle = 3
+
+[State 1320, 1]
+type = PlaySnd
+trigger1 = Animelem = 3
+value = 1300, 0
+channel = 0
+
+[State 1320, 2]
+type = Explod
+trigger1 = Time = 0
+trigger2 = AnimElem = 1, >= 0 && AnimElem = 1, < 2
+trigger3 = AnimElem = 2, >= 0 && AnimElem = 2, < 4
+anim = ifelse (Time = 0, 1301, ifelse ((AnimElem = 1, >= 0 && AnimElem = 1, < 2), 1302, 1303))
+id = 1300
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1320, 3] 
+type = Explod
+trigger1 = AnimElem = 2
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1320, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1325
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Heavy Psycho Crusher - Air Attack
+
+[Statedef 1325]
+type    = A
+movetype= A
+physics = N
+anim = 1305
+velset = 12.5,0
+ctrl = 0
+
+[State 1325, 1.1]
+type = PlayerPush
+trigger1 = Time >= 0
+value = 0
+
+[State 1325, 1.2]
+type = NotHitBy
+trigger1 = Time >= 0
+value = SCA
+
+[State 1325, 2]
+type = PlaySnd
+trigger1 = Animelem = 1
+trigger2 = Animelem = 6
+trigger3 = Animelem = 11
+trigger4 = Animelem = 16
+value = 1300, 1
+channel = 1
+ignorehitpause = 1
+
+[state 1325, 3]
+type = HitDef
+trigger1 = AnimElem = 4
+trigger2 = AnimElem = 10
+trigger3 = AnimElem = 16
+attr = A, SA
+animtype  = Medium
+damage = floor(40/(1+(Var(32)/5.0))),4
+getpower = 13,3
+givepower = 13,4
+guardflag = MA
+hitflag = MAF
+pausetime = 0,4
+sparkno = s8003
+guard.sparkno = s8007 
+sparkxy = -10,-70
+hitsound   = s1,2
+guardsound = s0,1
+ground.type = High
+ground.slidetime = 10
+ground.hittime  = 20
+ground.velocity = -2,-2
+air.velocity = -2, -1.5
+air.juggle = 5
+fall = 1
+fall.recover = 0
+envshake.time = 15
+envshake.ampl = 7
+fall.envshake.time = 10
+fall.envshake.ampl = -5
+palfx.time = 60
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1325, 4.1]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+id = 8600
+anim = 8600
+postype = p2
+pos = 10,-30
+supermove = 1
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1325, 4.2]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+id = 8601
+anim = 8600
+postype = p2
+pos = 30,-60
+supermove = 1
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1325, 5]
+type = AfterImage
+trigger1 = Time = 0
+time = 32
+length = 20
+PalBright = 0,0,0
+PalContrast = 128,128,128
+PalAdd = 0,0,0
+PalMul = 1,1,1
+FrameGap = 3
+trans = add1
+ignorehitpause = 1
+
+[State 1325, 6]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = ifelse(Var(14) = 1, 730, 1306)
+ctrl = 0
+
+;---------------------------------------------------------------------------
+;--------------------------- Air Psycho Crusher ----------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Air Psycho Crusher - Start
+
+[Statedef 1350]
+type = A
+movetype = A
+physics = N
+anim = 1350
+velset = 0,0
+ctrl = 0
+poweradd = 45
+juggle = 3
+
+[State 1350, 1]
+type = PlaySnd
+trigger1 = Animelem = 3
+value = 1300, 0
+channel = 0
+
+[State 1350, 2]
+type = Explod
+trigger1 = Time = 0
+trigger2 = AnimElem = 1, >= 0 && AnimElem = 1, < 2
+trigger3 = AnimElem = 2, >= 0 && AnimElem = 2, < 4
+anim = ifelse (Time = 0, 1301, ifelse ((AnimElem = 1, >= 0 && AnimElem = 1, < 2), 1302, 1303))
+id = 1300
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1350, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1305
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Medium Air Psycho Crusher - Start
+
+[Statedef 1360]
+type = A
+movetype = A
+physics = N
+anim = 1350
+velset = 0,0
+ctrl = 0
+poweradd = 54
+juggle = 3
+
+[State 1360, 1]
+type = PlaySnd
+trigger1 = Animelem = 3
+value = 1300, 0
+channel = 0
+
+[State 1360, 2]
+type = Explod
+trigger1 = Time = 0
+trigger2 = AnimElem = 1, >= 0 && AnimElem = 1, < 2
+trigger3 = AnimElem = 2, >= 0 && AnimElem = 2, < 4
+anim = ifelse (Time = 0, 1301, ifelse ((AnimElem = 1, >= 0 && AnimElem = 1, < 2), 1302, 1303))
+id = 1300
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1360, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1305
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Heavy Air Psycho Crusher - Start
+
+[Statedef 1370]
+type = A
+movetype = A
+physics = N
+anim = 1350
+velset = 0,0
+ctrl = 0
+poweradd = 60
+juggle = 3
+
+[State 1370, 1]
+type = PlaySnd
+trigger1 = Animelem = 3
+value = 1300, 0
+channel = 0
+
+[State 1370, 2]
+type = Explod
+trigger1 = Time = 0
+trigger2 = AnimElem = 1, >= 0 && AnimElem = 1, < 2
+trigger3 = AnimElem = 2, >= 0 && AnimElem = 2, < 4
+anim = ifelse (Time = 0, 1301, ifelse ((AnimElem = 1, >= 0 && AnimElem = 1, < 2), 1302, 1303))
+id = 1300
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1370, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1305
+ctrl = 0
+
+;---------------------------------------------------------------------------
+;----------------------------- Psycho Barrier ------------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Psycho Barrier - Start
+
+[Statedef 1400]
+type = S
+movetype = A
+physics = S
+anim = 1400
+velset = 0,0
+ctrl = 0
+poweradd = 40
+juggle = 0
+
+[State 1400, 1.1]
+type = PlaySnd
+trigger1 = Animelem = 1
+value = 1400, 0
+channel = 0
+
+[State 1400, 1.2]
+type = PlaySnd
+trigger1 = Animelem = 1
+value = 1400, 1
+channel = 1
+
+[State 1400, 2]
+type = NotHitBy
+trigger1 = Time = [4,30]
+value = SCA
+
+[State 1400, 3]
+type = HitDef
+trigger1 = AnimElem = 4
+trigger2 = AnimElem = 5
+trigger3 = AnimElem = 7
+trigger4 = AnimElem = 8
+attr = S, SA
+animtype = DiagUp
+damage = floor(20/(1+(Var(32)/5.0))),2
+getpower = 7,2
+givepower = 7,2
+guardflag = MA
+hitflag = MAF
+priority = 5, Hit
+pausetime = 0,5
+sparkno = S8003
+sparkxy = -10,-40
+guard.sparkno = S8007
+hitsound   = S1, 2
+guardsound = S0, 1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -6,-5
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.type = Low
+air.velocity = -6,-4
+fall = 1
+air.fall = 1
+air.recover = 0
+envshake.time = 15
+envshake.ampl = 7
+palfx.time = 80
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1400, 4]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8600
+id = 8600
+postype = p2
+pos = -10,-40
+supermove = 1
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1400, 5]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8600
+id = 8601
+postype = p2
+pos = -30,-70
+supermove = 1
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1400, 6.1] 
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 9
+
+[State 1400, 6.2]
+type = Explod
+trigger1 = Animelem = 3
+anim = 1401
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 7
+bindtime = -1
+ignorehitpause = 0
+removeongethit = 1
+
+[State 1400, 6.3]
+type = Explod
+trigger1 = Animelem = 3
+anim = 1402
+id = 1402
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 7
+bindtime = -1
+removetime = -1
+ignorehitpause = 1
+removeongethit = 1
+
+[State 1400, 6.4]
+type = Explod
+trigger1 = Animelem = 3
+anim = 1403
+id = 1403
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 7
+bindtime = -1
+removetime = -1
+ignorehitpause = 1
+removeongethit = 1
+
+[State 1400, 6.5]
+type = Explod
+trigger1 = Animelem = 3
+anim = 8655
+id = 8655
+postype = P1
+pos = 0,2
+ownpal = 1
+sprpriority = -1
+bindtime = -1
+removetime = -1
+ignorehitpause = 1
+removeongethit = 1
+
+[State 1400, 6.6]
+type = Explod
+trigger1 = Animelem = 2
+anim = 1452
+id = 1452
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 3
+bindtime = -1
+removetime = -1
+ignorehitpause = 1
+removeongethit = 1
+
+[State 1400, 7.1]
+type = RemoveExplod
+trigger1 = Animelem = 10
+id = 1402
+
+[State 1400, 7.2]
+type = RemoveExplod
+trigger1 = Animelem = 10
+id = 1403
+
+[State 1400, 7.3]
+type = RemoveExplod
+trigger1 = Animelem = 10
+id = 8655
+
+[State 1400, 7.4]
+type = RemoveExplod
+trigger1 = Animelem = 10
+id = 1452
+
+[State 1400, 8]
+type = Helper
+trigger1 = AnimElem = 2, >= 5 && AnimElem = 9, <= 2
+helpertype = Normal
+id = 1405
+name = "projectile cancel"
+postype = p1
+pos = 0,0
+stateno = 1405
+ownpal = 1
+
+[State 1400, 9]
+type = PosSet
+trigger1 = AnimElem = 11
+y = 0
+
+[State 1400, 10]
+type = PlaySnd
+trigger1 = AnimElem = 11
+value = 0,0
+channel = 2
+
+[State 1400, 11]
+type = Explod
+trigger1 = Animelem = 11
+anim = 8500
+postype = P1
+pos = 0,2
+ownpal = 1
+sprpriority = -1
+
+[State 1400, 12]
+type = EnvShake
+trigger1 = Animelem = 11
+time = 5
+ampl = -2
+
+[State 1400, 13]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; All Psycho Barrier - Helper Projectile Cancel
+
+[Statedef 1405]
+type = S
+movetype = A
+ctrl = 0
+anim = 1405
+sprpriority = 3
+
+[State 1405, 1]
+type = AssertSpecial
+trigger1 = 1
+flag = NoShadow
+
+[State 1405, 2]
+type = HitBy
+trigger1 = 1
+value = SCA, NP, SP, HP
+
+[State 1405, 3]
+type = HitOverride
+trigger1 = Time = 0
+slot = 0
+time = -1
+attr = SCA, AA, AT, AP, NA, NP, HP, NT, HT
+stateno = 1406
+
+[State 1405, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1406
+
+;---------------------------------------------------------------------------
+; All Psycho Barrier - Helper Projectile Cancel End
+
+[Statedef 1406]
+type = A
+ctrl = 0
+anim = 1406
+velset = 0,0
+
+[State 1406, 1]
+type = DestroySelf
+trigger1 = AnimTime = 0
+
+;---------------------------------------------------------------------------
+; Medium Psycho Barrier - Start
+
+[Statedef 1410]
+type = S
+movetype = A
+physics = S
+anim = 1400
+velset = 0,0
+ctrl = 0
+poweradd = 52
+juggle = 3
+
+[State 1410, 1.1]
+type = PlaySnd
+trigger1 = Animelem = 1
+value = 1400, 0
+channel = 0
+
+[State 1410, 1.2]
+type = PlaySnd
+trigger1 = Animelem = 1
+value = 1400, 1
+channel = 1
+
+[State 1410, 2]
+type = NotHitBy
+trigger1 = Time = [4,30]
+value = SCA
+
+[State 1410, 3]
+type = HitDef
+trigger1 = AnimElem = 4
+trigger2 = AnimElem = 5
+trigger3 = AnimElem = 7
+trigger4 = AnimElem = 8
+attr = S, SA
+animtype = Heavy
+damage = floor(25/(1+(Var(32)/5.0))),3
+getpower = 8,2
+givepower = 8,3
+guardflag = MA
+hitflag = MAF
+priority = 5, Hit
+pausetime = 0,5
+sparkno = S8003
+sparkxy = -10,-40
+guard.sparkno = S8007
+hitsound   = S1, 2
+guardsound = S0, 1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -6,-5
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.type = Low
+air.velocity = -6,-4
+fall = 1
+air.fall = 1
+air.recover = 0
+envshake.time = 15
+envshake.ampl = 7
+palfx.time = 80
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1410, 4]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8600
+id = 8600
+postype = p2
+pos = -10,-40
+supermove = 1
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1410, 5]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8600
+id = 8601
+postype = p2
+pos = -30,-70
+supermove = 1
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1410, 6.1] 
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 9
+
+[State 1410, 6.2]
+type = Explod
+trigger1 = Animelem = 3
+anim = 1401
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 7
+bindtime = -1
+ignorehitpause = 0
+removeongethit = 1
+
+[State 1410, 6.3]
+type = Explod
+trigger1 = Animelem = 3
+anim = 1402
+id = 1402
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 7
+bindtime = -1
+removetime = -1
+ignorehitpause = 1
+removeongethit = 1
+
+[State 1410, 6.4]
+type = Explod
+trigger1 = Animelem = 3
+anim = 1403
+id = 1403
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 7
+bindtime = -1
+removetime = -1
+ignorehitpause = 1
+removeongethit = 1
+
+[State 1410, 6.5]
+type = Explod
+trigger1 = Animelem = 3
+anim = 8655
+id = 8655
+postype = P1
+pos = 0,2
+ownpal = 1
+sprpriority = -1
+bindtime = -1
+removetime = -1
+ignorehitpause = 1
+removeongethit = 1
+
+[State 1410, 6.6]
+type = Explod
+trigger1 = Animelem = 2
+anim = 1452
+id = 1452
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 3
+bindtime = -1
+removetime = -1
+ignorehitpause = 1
+removeongethit = 1
+
+[State 1410, 7.1]
+type = RemoveExplod
+trigger1 = Animelem = 10
+id = 1402
+
+[State 1410, 7.2]
+type = RemoveExplod
+trigger1 = Animelem = 10
+id = 1403
+
+[State 1410, 7.3]
+type = RemoveExplod
+trigger1 = Animelem = 10
+id = 8655
+
+[State 1410, 7.4]
+type = RemoveExplod
+trigger1 = Animelem = 10
+id = 1452
+
+[State 1410, 8]
+type = Helper
+trigger1 = AnimElem = 2, >= 5 && AnimElem = 9, <= 2
+helpertype = Normal
+id = 1405
+name = "projectile cancel"
+postype = p1
+pos = 0,0
+stateno = 1405
+ownpal = 1
+
+[State 1410, 9]
+type = PosSet
+trigger1 = AnimElem = 11
+y = 0
+
+[State 1410, 10]
+type = PlaySnd
+trigger1 = AnimElem = 11
+value = 0,0
+channel = 2
+
+[State 1410, 11]
+type = Explod
+trigger1 = Animelem = 11
+anim = 8500
+postype = P1
+pos = 0,2
+ownpal = 1
+sprpriority = -1
+
+[State 1410, 12]
+type = EnvShake
+trigger1 = Animelem = 11
+time = 5
+ampl = -2
+
+[State 1410, 13]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Heavy Psycho Barrier - Start
+
+[Statedef 1420]
+type = S
+movetype = A
+physics = S
+anim = 1400
+velset = 0,0
+ctrl = 0
+poweradd = 60
+juggle = 3
+
+[State 1420, 1.1]
+type = PlaySnd
+trigger1 = Animelem = 1
+value = 1400, 0
+channel = 0
+
+[State 1420, 1.2]
+type = PlaySnd
+trigger1 = Animelem = 1
+value = 1400, 1
+channel = 1
+
+[State 1420, 2]
+type = NotHitBy
+trigger1 = Time = [4,30]
+value = SCA
+
+[State 1420, 3]
+type = HitDef
+trigger1 = AnimElem = 4
+trigger2 = AnimElem = 5
+trigger3 = AnimElem = 7
+trigger4 = AnimElem = 8
+attr = S, SA
+animtype = Heavy
+damage = floor(40/(1+(Var(32)/5.0))),4
+getpower = 10,2
+givepower = 10,3
+guardflag = MA
+hitflag = MAF
+priority = 5, Hit
+pausetime = 0,5
+sparkno = S8003
+sparkxy = -10,-40
+guard.sparkno = S8007
+hitsound   = S1, 2
+guardsound = S0, 1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -6,-5
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.type = Low
+air.velocity = -6,-4
+fall = 1
+air.fall = 1
+air.recover = 0
+envshake.time = 15
+envshake.ampl = 7
+palfx.time = 80
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1420, 4]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8600
+id = 8600
+postype = p2
+pos = -10,-40
+supermove = 1
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1420, 5]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8600
+id = 8601
+postype = p2
+pos = -30,-70
+supermove = 1
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1420, 6.1] 
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 9
+
+[State 1420, 6.2]
+type = Explod
+trigger1 = Animelem = 3
+anim = 1401
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 7
+bindtime = -1
+ignorehitpause = 0
+removeongethit = 1
+
+[State 1420, 6.3]
+type = Explod
+trigger1 = Animelem = 3
+anim = 1402
+id = 1402
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 7
+bindtime = -1
+removetime = -1
+ignorehitpause = 1
+removeongethit = 1
+
+[State 1420, 6.4]
+type = Explod
+trigger1 = Animelem = 3
+anim = 1403
+id = 1403
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 7
+bindtime = -1
+removetime = -1
+ignorehitpause = 1
+removeongethit = 1
+
+[State 1420, 6.5]
+type = Explod
+trigger1 = Animelem = 3
+anim = 8655
+id = 8655
+postype = P1
+pos = 0,2
+ownpal = 1
+sprpriority = -1
+bindtime = -1
+removetime = -1
+ignorehitpause = 1
+removeongethit = 1
+
+[State 1420, 6.6]
+type = Explod
+trigger1 = Animelem = 2
+anim = 1452
+id = 1452
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 3
+bindtime = -1
+removetime = -1
+ignorehitpause = 1
+removeongethit = 1
+
+[State 1420, 7.1]
+type = RemoveExplod
+trigger1 = Animelem = 10
+id = 1402
+
+[State 1420, 7.2]
+type = RemoveExplod
+trigger1 = Animelem = 10
+id = 1403
+
+[State 1420, 7.3]
+type = RemoveExplod
+trigger1 = Animelem = 10
+id = 8655
+
+[State 1420, 7.4]
+type = RemoveExplod
+trigger1 = Animelem = 10
+id = 1452
+
+[State 1420, 8]
+type = Helper
+trigger1 = AnimElem = 2, >= 5 && AnimElem = 9, <= 2
+helpertype = Normal
+id = 1405
+name = "projectile cancel"
+postype = p1
+pos = 0,0
+stateno = 1405
+ownpal = 1
+
+[State 1420, 9]
+type = PosSet
+trigger1 = AnimElem = 11
+y = 0
+
+[State 1420, 10]
+type = PlaySnd
+trigger1 = AnimElem = 11
+value = 0,0
+channel = 2
+
+[State 1420, 11]
+type = Explod
+trigger1 = Animelem = 11
+anim = 8500
+postype = P1
+pos = 0,2
+ownpal = 1
+sprpriority = -1
+
+[State 1420, 12]
+type = EnvShake
+trigger1 = Animelem = 11
+time = 5
+ampl = -2
+
+[State 1420, 13]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;--------------------------- Air Psycho Barrier ----------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Air Psycho Barrier - Start
+
+[Statedef 1450]
+type = A
+movetype = A
+physics = N
+anim = 1450
+velset = 0,0
+ctrl = 0
+poweradd = 40
+juggle = 3
+
+[State 1450, 1.1]
+type = PlaySnd
+trigger1 = Animelem = 1
+value = 1400, 0
+channel = 0
+
+[State 1450, 1.2]
+type = PlaySnd
+trigger1 = Animelem = 1
+value = 1400, 1
+channel = 1
+
+[State 1450, 2]
+type = NotHitBy
+trigger1 = Time = [4,30]
+value = SCA
+
+[State 1450, 3]
+type = HitDef
+trigger1 = AnimElem = 4
+trigger2 = AnimElem = 5
+trigger3 = AnimElem = 7
+trigger4 = AnimElem = 8
+attr = A, SA
+animtype = Heavy
+damage = floor(20/(1+(Var(32)/5.0))),2
+getpower = 7,2
+givepower = 7,2
+guardflag = MA
+hitflag = MAF
+priority = 5, Hit
+pausetime = 0,5
+sparkno = S8003
+sparkxy = -10,-40
+guard.sparkno = S8007
+hitsound   = S1, 2
+guardsound = S0, 1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -6,-5
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.type = Low
+air.velocity = -6,-4
+fall = 1
+air.fall = 1
+air.recover = 0
+envshake.time = 15
+envshake.ampl = 7
+palfx.time = 80
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1450, 4]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8600
+id = 8600
+postype = p2
+pos = -10,-40
+supermove = 1
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1450, 5]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8600
+id = 8601
+postype = p2
+pos = -30,-70
+supermove = 1
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1450, 6.1]
+type = Explod
+trigger1 = Animelem = 2, = 5
+anim = 1401
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 7
+bindtime = -1
+ignorehitpause = 0
+removeongethit = 1
+
+[State 1450, 6.2]
+type = Explod
+trigger1 = Animelem = 2
+anim = 1452
+id = 1452
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 3
+bindtime = -1
+removetime = -1
+ignorehitpause = 1
+removeongethit = 1
+
+[State 1450, 6.3]
+type = RemoveExplod
+trigger1 = Animelem = 10
+id = 1452
+
+[State 1450, 7]
+type = Helper
+trigger1 = AnimElem = 2, >= 5 && AnimElem = 9, <= 2
+helpertype = Normal
+id = 1405
+name = "projectile cancel"
+postype = p1
+pos = 0,0
+stateno = 1405
+ownpal = 1
+
+[State 1450, 8]
+type = VelAdd
+trigger1 = AnimElem = 10, >= 0
+y = 0.47
+
+[State 1450, 9.1]
+type = ChangeState
+trigger1 = AnimElem = 10, >= 0 && Pos Y >= 0
+value = 1455
+ctrl = 0
+
+[State 1450, 9.2]
+type = ChangeState
+trigger1 = AnimElem = 10, = 0 && Var(14) = 1
+value = 730
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; All Air Psycho Barrier - Landing
+
+[Statedef 1455]
+type = S
+ctrl = 0
+anim = 47
+
+[State 1455, 1]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 1455, 2]
+type = VelSet
+trigger1 = Time = 0
+x = 0
+y = 0
+
+[State 1455, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Medium Air Psycho Barrier - Start
+
+[Statedef 1460]
+type = A
+movetype = A
+physics = N
+anim = 1450
+velset = 0,0
+ctrl = 0
+poweradd = 52
+juggle = 3
+
+[State 1460, 1.1]
+type = PlaySnd
+trigger1 = Animelem = 1
+value = 1400, 0
+channel = 0
+
+[State 1460, 1.2]
+type = PlaySnd
+trigger1 = Animelem = 1
+value = 1400, 1
+channel = 1
+
+[State 1460, 2]
+type = NotHitBy
+trigger1 = Time = [4,30]
+value = SCA
+
+[State 1460, 3]
+type = HitDef
+trigger1 = AnimElem = 4
+trigger2 = AnimElem = 5
+trigger3 = AnimElem = 7
+trigger4 = AnimElem = 8
+attr = A, SA
+animtype = Heavy
+damage = floor(25/(1+(Var(32)/5.0))),3
+getpower = 8,2
+givepower = 8,3
+guardflag = MA
+hitflag = MAF
+priority = 5, Hit
+pausetime = 0,5
+sparkno = S8003
+sparkxy = -10,-40
+guard.sparkno = S8007
+hitsound   = S1, 2
+guardsound = S0, 1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -6,-5
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.type = Low
+air.velocity = -6,-4
+fall = 1
+air.fall = 1
+air.recover = 0
+envshake.time = 15
+envshake.ampl = 7
+palfx.time = 80
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1460, 4]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8600
+id = 8600
+postype = p2
+pos = -10,-40
+supermove = 1
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1460, 5]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8600
+id = 8601
+postype = p2
+pos = -30,-70
+supermove = 1
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1460, 6.1]
+type = Explod
+trigger1 = Animelem = 2, = 5
+anim = 1401
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 7
+bindtime = -1
+ignorehitpause = 0
+removeongethit = 1
+
+[State 1460, 6.2]
+type = Explod
+trigger1 = Animelem = 2
+anim = 1452
+id = 1452
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 3
+bindtime = -1
+removetime = -1
+ignorehitpause = 1
+removeongethit = 1
+
+[State 1460, 6.3]
+type = RemoveExplod
+trigger1 = Animelem = 10
+id = 1452
+
+[State 1460, 7]
+type = Helper
+trigger1 = AnimElem = 2, >= 5 && AnimElem = 9, <= 2
+helpertype = Normal
+id = 1405
+name = "projectile cancel"
+postype = p1
+pos = 0,0
+stateno = 1405
+ownpal = 1
+
+[State 1460, 8]
+type = VelAdd
+trigger1 = AnimElem = 10, >= 0
+y = 0.47
+
+[State 1460, 9.1]
+type = ChangeState
+trigger1 = AnimElem = 10, >= 0 && Pos Y >= 0
+value = 1455
+ctrl = 0
+
+[State 1460, 9.2]
+type = ChangeState
+trigger1 = AnimElem = 10, = 0 && Var(14) = 1
+value = 730
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Heavy Air Psycho Barrier - Start
+
+[Statedef 1470]
+type = A
+movetype = A
+physics = N
+anim = 1450
+velset = 0,0
+ctrl = 0
+poweradd = 60
+juggle = 3
+
+[State 1470, 1.1]
+type = PlaySnd
+trigger1 = Animelem = 1
+value = 1400, 0
+channel = 0
+
+[State 1470, 1.2]
+type = PlaySnd
+trigger1 = Animelem = 1
+value = 1400, 1
+channel = 1
+
+[State 1470, 2]
+type = NotHitBy
+trigger1 = Time = [4,30]
+value = SCA
+
+[State 1470, 3]
+type = HitDef
+trigger1 = AnimElem = 4
+trigger2 = AnimElem = 5
+trigger3 = AnimElem = 7
+trigger4 = AnimElem = 8
+attr = A, SA
+animtype = Heavy
+damage = floor(30/(1+(Var(32)/5.0))),3
+getpower = 10,2
+givepower = 10,3
+guardflag = MA
+hitflag = MAF
+priority = 5, Hit
+pausetime = 0,5
+sparkno = S8003
+sparkxy = -10,-40
+guard.sparkno = S8007
+hitsound   = S1, 2
+guardsound = S0, 1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -6,-5
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff = 0
+air.type = Low
+air.velocity = -6,-4
+fall = 1
+air.fall = 1
+air.recover = 0
+envshake.time = 15
+envshake.ampl = 7
+palfx.time = 80
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1470, 4]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8600
+id = 8600
+postype = p2
+pos = -10,-40
+supermove = 1
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1470, 5]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8600
+id = 8601
+postype = p2
+pos = -30,-70
+supermove = 1
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+persistent = 0
+
+[State 1470, 6.1]
+type = Explod
+trigger1 = Animelem = 3
+anim = 1401
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 7
+bindtime = -1
+ignorehitpause = 0
+removeongethit = 1
+
+[State 1470, 6.2]
+type = Explod
+trigger1 = Animelem = 2
+anim = 1452
+id = 1452
+postype = P1
+pos = 0,0
+ownpal = 1
+sprpriority = 3
+bindtime = -1
+removetime = -1
+ignorehitpause = 1
+removeongethit = 1
+
+[State 1470, 6.3]
+type = RemoveExplod
+trigger1 = Animelem = 10
+id = 1452
+
+[State 1470, 7]
+type = Helper
+trigger1 = AnimElem = 2, >= 5 && AnimElem = 9, <= 2
+helpertype = Normal
+id = 1405
+name = "projectile cancel"
+postype = p1
+pos = 0,0
+stateno = 1405
+ownpal = 1
+
+[State 1470, 8]
+type = VelAdd
+trigger1 = AnimElem = 10, >= 0
+y = 0.47
+
+[State 1470, 9.1]
+type = ChangeState
+trigger1 = AnimElem = 10, >= 0 && Pos Y >= 0
+value = 1455
+ctrl = 0
+
+[State 1470, 9.2]
+type = ChangeState
+trigger1 = AnimElem = 10, = 0 && Var(14) = 1
+value = 730
+ctrl = 0
+
+;---------------------------------------------------------------------------
+;----------------------------- Darkness Smasher ----------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Darkness Smasher - Attempt
+
+[Statedef 1500]
+Type = S
+Movetype = A
+Physics = S
+anim = 1500
+poweradd = 45
+juggle = 8
+velset = 0,0
+ctrl = 0
+
+[State 1500, 1.1]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 3,0
+channel = 0
+
+[State 1500, 1.2]
+type = PlaySnd
+trigger1 = animelem = 2, = 10
+value = 4,7
+channel = 1
+
+[State 1500, 2.1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 10
+
+[State 1500, 2.2]
+type = VelAdd
+trigger1 = AnimElem = 3
+x = -0.5
+
+[State 1500, 3]
+type = HitDef
+triggerall = (p2stateno != [5020,5040])  
+triggerall = p2stateno != [154,155]
+trigger1 = AnimElem = 2
+attr = A, SA
+animtype = Heavy
+damage = 0,0
+getpower = 0,0
+givepower = 0,0
+guardflag = MA
+hitflag = MAF
+priority = 5, Hit
+pausetime = 0,5
+sparkno = S8003
+sparkxy = -10,-40
+guard.sparkno = S8007
+hitsound   = S1, 2
+guardsound = S0, 1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -6,-10
+air.type = Low
+air.velocity = -6,-8
+air.juggle = 3
+fall = 1
+p1stateno = 1502
+p2stateno = 1505
+p2facing = 1
+kill = 0
+
+[State 1500, 4.1]
+type = Explod
+trigger1 = AnimElem = 2, >= 0 && AnimElem = 2, < 20
+trigger2 = AnimElem = 3, >= 0 && AnimElem = 3, < 4
+anim = ifelse (AnimElem = 2, >= 0 && AnimElem = 2, < 20, 1507,1508)
+id = 1500
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1500, 4.2] 
+type = Explod
+trigger1 = AnimElem = 2
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1500, 5]
+type = AfterImage
+trigger1 = AnimElem = 2
+time = 20
+length = 20
+PalBright = 0,0,0
+PalContrast = 128,128,128
+PalAdd = 0,0,0
+PalMul = 1,1,1
+FrameGap = 3
+trans = add1
+ignorehitpause = 1
+
+[State 1500, 6.1]
+type = ChangeState
+trigger1 = MoveGuarded
+value = 1501
+ctrl = 0
+
+[State 1500, 6.2]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Light Darkness Smasher - Guarded
+
+[Statedef 1501]
+type    = S
+movetype= A
+physics = S
+juggle  = 1
+poweradd= 0
+ctrl = 0
+anim = 1501
+sprpriority = 2
+
+[State 1501, 1]
+type = RemoveExplod
+trigger1 = Time = 0
+id = 1500
+
+[State 1501, 2]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = S, SA
+animtype  = Heavy
+damage = 45,5
+getpower = 15,4
+givepower = 15,5
+guardflag = MA
+hitflag = MAF
+priority = 7, Hit
+pausetime = 10,10
+sparkno = S8003
+sparkxy = -10,-40
+guard.sparkno = S8007
+hitsound   = S1,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -6,-3
+air.type = Low
+air.velocity = -6,-3
+air.juggle = 3
+fall = 1
+fall.recover = 0
+envshake.time = 5
+envshake.ampl = 3
+
+[State 1501, 3.1]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 3,2
+channel = 0
+
+[State 1501, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 2,2
+channel = 1
+
+[State 1501, 4] 
+type = Explod
+trigger1 = AnimElem = 2
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1501, 5]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Light Darkness Smasher - Sucess
+
+[Statedef 1502]
+Type = S
+Movetype = A
+Physics = S
+ctrl = 0
+anim = 1502
+
+[State 1502, 1]
+type = ChangeAnim
+trigger1 = time = 0
+value = 1502
+
+[State 1502, 2]
+type = TargetState
+trigger1 = time = 0
+value = 1505
+
+[State 1502, 3]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+ignorehitpause = 1
+
+[State 1502, 4]
+type = VelSet
+trigger1 = time >= 0
+x = 10
+
+[State 1502, 5]
+type = TargetBind
+trigger1 = time >= 0
+pos = 15,-60
+
+[State 1502, 6]
+type = PlaySnd
+trigger1 = time = 0
+value = 1500,1
+channel = 1
+
+[State 1502, 7] 
+type = Explod
+trigger1 = Time%7 = 0
+anim = 1530
+postype = p1
+pos = -50,0
+ownpal = 1
+ignorehitpause = 1
+sprpriority = -1
+
+[State 1502, 8]
+type = Width
+trigger1 = frontedgedist > 60
+edge = 60,0
+player = 0,0
+
+[State 1502, 9]
+type = ChangeState
+trigger1 = frontedgedist < 15
+value = 1503
+
+;---------------------------------------------------------------------------
+; Light Darkness Smasher - Hit Wall
+
+[Statedef 1503]
+Type = S
+Movetype = A
+Physics = S
+velset = 0,0
+ctrl = 0
+anim = 1503
+poweradd = 30
+
+[State 1503, 1]
+type = ChangeAnim
+trigger1 = time = 0
+value = 1503
+
+[State 1503, 2]
+type = PosAdd
+trigger1 = time = 0
+x = -90
+
+[State 1503, 3.1]
+type = Targetstate
+trigger1 = time = 0
+value = 1506
+
+[State 1503, 3.2]
+type = TargetBind
+trigger1 = Time = 0
+pos = 15,-60
+
+[State 1503, 3.3]
+type = TargetBind
+trigger1 = AnimElem = 2
+pos = 25,-60
+
+[State 1503, 3.4]
+type = TargetBind
+trigger1 = AnimElem = 3
+pos = 100, -75
+
+[State 1503, 4.1]
+type = HitAdd
+trigger1 = Animelem = 3
+value = 1
+
+[State 1503, 4.2]
+type = TargetLifeAdd
+trigger1 = Animelem = 3
+value = floor(-90/(1+(Var(32)/5.0)))
+
+[State 1503, 4.3]
+type = TargetPowerAdd
+trigger1 = Animelem = 3
+value = 30
+
+[State 1503, 5]
+type = EnvShake
+trigger1 = Animelem = 3
+time = 10
+ampl = -5
+
+[State 1503, 6]
+type = SprPriority
+trigger1 = Animelem = 3, >= 0
+value = 3
+
+[State 1503, 7.1]
+type = PlaySnd
+trigger1 = Animelem = 2
+value = 3,2
+channel = 0
+
+[State 1503, 7.2]
+type = PlaySnd
+trigger1 = Animelem = 3
+value = 1500,2
+channel = 1
+
+[State 1503, 8.1]
+type = Explod
+trigger1 = Animelem = 3
+anim = 8003
+pos = 100,-75
+postype = P1
+sprpriority = 10
+ownpal = 1
+
+[State 1503, 8.2] 
+type = Explod
+trigger1 = AnimElem = 2
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1503, 8.3] 
+type = Explod
+trigger1 = AnimElem = 3
+anim = 1535
+postype = p1
+pos = 100,-75
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 9
+
+[State 1503, 8.4] 
+type = Explod
+trigger1 = AnimElem = 3
+anim = 1536
+postype = p1
+pos = 100,-75
+ownpal = 1
+ignorehitpause = 1
+sprpriority = -9
+
+[State 1503, 8.5] 
+type = Explod
+trigger1 = Animelem = 3
+anim = 8670
+postype = p1
+pos = 110,-70
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1503, 9]
+type = ChangeState
+trigger1 = animtime = 0
+value = 775
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; All Darkness Smasher - Custom Get Hit 1
+
+[Statedef 1505]
+Type = S
+Movetype = H
+Physics = N
+velset = 0,0
+ctrl = 0
+
+[State 1505, 1]
+type = Changeanim2
+trigger1 = time = 0
+value = 1505
+
+[State 1505, 2]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+ignorehitpause = 1
+
+[State 1505, 3]
+type = sprpriority
+trigger1 = time = 0
+value = 2
+
+[State 1505, 4]
+type = Width
+trigger1 = 1 
+edge = 0,-20
+player = 0,0
+
+[State 1505, 5]
+type = ScreenBound
+trigger1 = 1
+value = 0
+
+;---------------------------------------------------------------------------
+; All Darkness Smasher - Custom Get Hit 2
+
+[Statedef 1506]
+Type = S
+Movetype = H
+Physics = N
+velset = 0,0
+sprpriority = 2
+ctrl = 0
+
+[State 1506, 1]
+type = Width
+trigger1 = time <= 24 
+edge = 0,-20
+player = 0,0
+
+[State 1506, 2]
+type = Changeanim2
+trigger1 = time = 0
+value = 1506
+
+[State 1506, 3]
+type = ScreenBound
+trigger1 = time <= 24
+value = 0
+
+[State 1506, 4]
+type = changestate
+trigger1 = anim = 1506 && animtime = 0
+value = 1507
+
+;---------------------------------------------------------------------------
+; All Darkness Smasher - Custom Get Hit 3
+
+[Statedef 1507]
+type    = A
+movetype= H 
+sprpriority = 0
+physics = N
+ctrl = 0
+
+[State 1507, 1]
+type = PosAdd
+trigger1 = time = 0
+y = -const(size.mid.pos.y)
+x = const(size.mid.pos.x)
+
+[State 1507, 2]
+type = VelSet
+trigger1 = time = 0
+x = -4
+Y = -6
+
+[State 1507, 3]
+type = VelAdd
+trigger1 = time > 0
+y = .45
+
+[State 1507, 4]
+type = ChangeAnim
+Trigger1 = Time = 0
+value = 5030
+
+[State 1507, 5]
+type = Changeanim
+trigger1 = time = 8
+value = 5050
+
+[State 1507, 6]
+type = Changeanim
+trigger1 = Vel Y >= 1
+trigger1 = selfanimexist(5060)
+value = 5060
+persistent = 0
+
+[State 1507, 7]
+type = SelfState
+trigger1 = vel y > 0
+trigger1 = pos y >= 10
+value = 5100
+
+;---------------------------------------------------------------------------
+; Medium Darkness Smasher - Attempt
+
+[Statedef 1510]
+Type = S
+Movetype = A
+Physics = S
+anim = 1500
+poweradd = 53
+juggle = 8
+velset = 0,0
+ctrl = 0
+
+[State 1510, 1.1]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 3,0
+channel = 0
+
+[State 1510, 1.2]
+type = PlaySnd
+trigger1 = animelem = 2, = 10
+value = 4,7
+channel = 1
+
+[State 1510, 2.1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 13
+
+[State 1510, 2.2]
+type = VelAdd
+trigger1 = AnimElem = 3
+x = -0.5
+
+[State 1510, 3]
+type = HitDef
+triggerall = (p2stateno != [5020,5040])  
+triggerall = p2stateno != [154,155]
+trigger1 = AnimElem = 2
+attr = A, SA
+animtype = Heavy
+damage = 0,0
+getpower = 0,0
+givepower = 0,0
+guardflag = MA
+hitflag = MAF
+priority = 5, Hit
+pausetime = 0,5
+sparkno = S8003
+sparkxy = -10,-40
+guard.sparkno = S8007
+hitsound   = S1, 2
+guardsound = S0, 1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -6,-10
+air.type = Low
+air.velocity = -6,-8
+air.juggle = 3
+fall = 1
+p1stateno = 1512
+p2stateno = 1505
+p2facing = 1
+kill = 0
+
+[State 1510, 4.1]
+type = Explod
+trigger1 = AnimElem = 2, >= 0 && AnimElem = 2, < 20
+trigger2 = AnimElem = 3, >= 0 && AnimElem = 3, < 4
+anim = ifelse (AnimElem = 2, >= 0 && AnimElem = 2, < 20, 1507,1508)
+id = 1500
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1510, 4.2] 
+type = Explod
+trigger1 = AnimElem = 2
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1510, 5]
+type = AfterImage
+trigger1 = AnimElem = 2
+time = 20
+length = 20
+PalBright = 0,0,0
+PalContrast = 128,128,128
+PalAdd = 0,0,0
+PalMul = 1,1,1
+FrameGap = 3
+trans = add1
+ignorehitpause = 1
+
+[State 1510, 6.1]
+type = ChangeState
+trigger1 = MoveGuarded
+value = 1511
+ctrl = 0
+
+[State 1510, 6.2]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Medium Darkness Smasher - Guarded
+
+[Statedef 1511]
+type    = S
+movetype= A
+physics = S
+juggle  = 1
+poweradd= 0
+ctrl = 0
+anim = 1501
+sprpriority = 2
+
+[State 1511, 1]
+type = RemoveExplod
+trigger1 = Time = 0
+id = 1500
+
+[State 1511, 2]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = S, SA
+animtype  = Heavy
+damage = 50,5
+getpower = 18,4
+givepower = 18,6
+guardflag = MA
+hitflag = MAF
+priority = 7, Hit
+pausetime = 10,10
+sparkno = S8003
+sparkxy = -10,-40
+guard.sparkno = S8007
+hitsound   = S1,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -6,-3
+air.type = Low
+air.velocity = -6,-3
+air.juggle = 3
+fall = 1
+fall.recover = 0
+envshake.time = 5
+envshake.ampl = 3
+
+[State 1511, 3.1]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 3,2
+channel = 0
+
+[State 1511, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 2,2
+channel = 1
+
+[State 1511, 4] 
+type = Explod
+trigger1 = AnimElem = 2
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1511, 5]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Medium Darkness Smasher - Sucess
+
+[Statedef 1512]
+Type = S
+Movetype = A
+Physics = S
+ctrl = 0
+anim = 1502
+
+[State 1512, 1]
+type = ChangeAnim
+trigger1 = time = 0
+value = 1502
+
+[State 1512, 2]
+type = TargetState
+trigger1 = time = 0
+value = 1505
+
+[State 1512, 3]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+ignorehitpause = 1
+
+[State 1512, 4]
+type = VelSet
+trigger1 = time >= 0
+x = 12
+
+[State 1512, 5]
+type = TargetBind
+trigger1 = time >= 0
+pos = 15,-60
+
+[State 1512, 6]
+type = PlaySnd
+trigger1 = time = 0
+value = 1500,1
+channel = 1
+
+[State 1512, 7] 
+type = Explod
+trigger1 = Time%7 = 0
+anim = 1530
+postype = p1
+pos = -50,0
+ownpal = 1
+ignorehitpause = 1
+sprpriority = -1
+
+[State 1512, 8]
+type = Width
+trigger1 = frontedgedist > 60
+edge = 60,0
+player = 0,0
+
+[State 1512, 9]
+type = ChangeState
+trigger1 = frontedgedist < 15
+value = 1513
+
+;---------------------------------------------------------------------------
+; Medium Darkness Smasher - Hit Wall
+
+[Statedef 1513]
+Type = S
+Movetype = A
+Physics = S
+velset = 0,0
+ctrl = 0
+anim = 1503
+poweradd = 35
+
+[State 1513, 1]
+type = ChangeAnim
+trigger1 = time = 0
+value = 1503
+
+[State 1513, 2]
+type = PosAdd
+trigger1 = time = 0
+x = -90
+
+[State 1513, 3.1]
+type = Targetstate
+trigger1 = time = 0
+value = 1506
+
+[State 1513, 3.2]
+type = TargetBind
+trigger1 = Time = 0
+pos = 15,-60
+
+[State 1513, 3.3]
+type = TargetBind
+trigger1 = AnimElem = 2
+pos = 25,-60
+
+[State 1513, 3.4]
+type = TargetBind
+trigger1 = AnimElem = 3
+pos = 100, -75
+
+[State 1513, 4.1]
+type = HitAdd
+trigger1 = Animelem = 3
+value = 1
+
+[State 1513, 4.2]
+type = TargetLifeAdd
+trigger1 = Animelem = 3
+value = floor(-105/(1+(Var(32)/5.0)))
+
+[State 1513, 4.3]
+type = TargetPowerAdd
+trigger1 = Animelem = 3
+value = 35
+
+[State 1513, 5]
+type = EnvShake
+trigger1 = Animelem = 3
+time = 15
+ampl = -7
+
+[State 1513, 6]
+type = SprPriority
+trigger1 = Animelem = 3, >= 0
+value = 3
+
+[State 1513, 7.1]
+type = PlaySnd
+trigger1 = Animelem = 2
+value = 3,2
+channel = 0
+
+[State 1513, 7.2]
+type = PlaySnd
+trigger1 = Animelem = 3
+value = 1500,2
+channel = 1
+
+[State 1513, 8.1]
+type = Explod
+trigger1 = Animelem = 3
+anim = 8003
+pos = 100,-75
+postype = P1
+sprpriority = 10
+ownpal = 1
+
+[State 1513, 8.2] 
+type = Explod
+trigger1 = AnimElem = 2
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1513, 8.3] 
+type = Explod
+trigger1 = AnimElem = 3
+anim = 1535
+postype = p1
+pos = 100,-75
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 9
+
+[State 1513, 8.4] 
+type = Explod
+trigger1 = AnimElem = 3
+anim = 1536
+postype = p1
+pos = 100,-75
+ownpal = 1
+ignorehitpause = 1
+sprpriority = -9
+
+[State 1513, 8.5] 
+type = Explod
+trigger1 = Animelem = 3
+anim = 8670
+postype = p1
+pos = 110,-70
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1513, 9]
+type = ChangeState
+trigger1 = animtime = 0
+value = 775
+ctrl = 0
+
+;---------------------------------------------------------------------------
+; Heavy Darkness Smasher - Attempt
+
+[Statedef 1520]
+Type = S
+Movetype = A
+Physics = S
+anim = 1500
+poweradd = 60
+juggle = 8
+velset = 0,0
+ctrl = 0
+
+[State 1520, 1.1]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 3,0
+channel = 0
+
+[State 1520, 1.2]
+type = PlaySnd
+trigger1 = animelem = 2, = 10
+value = 4,7
+channel = 1
+
+[State 1520, 2.1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 16
+
+[State 1520, 2.2]
+type = VelAdd
+trigger1 = AnimElem = 3
+x = -0.5
+
+[State 1520, 3]
+type = HitDef
+triggerall = (p2stateno != [5020,5040])  
+triggerall = p2stateno != [154,155]
+trigger1 = AnimElem = 2
+attr = A, SA
+animtype = Heavy
+damage = 0,0
+getpower = 0,0
+givepower = 0,0
+guardflag = MA
+hitflag = MAF
+priority = 5, Hit
+pausetime = 0,5
+sparkno = S8003
+sparkxy = -10,-40
+guard.sparkno = S8007
+hitsound   = S1, 2
+guardsound = S0, 1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -6,-10
+air.type = Low
+air.velocity = -6,-8
+air.juggle = 3
+fall = 1
+p1stateno = 1522
+p2stateno = 1505
+p2facing = 1
+kill = 0
+
+[State 1520, 4.1]
+type = Explod
+trigger1 = AnimElem = 2, >= 0 && AnimElem = 2, < 20
+trigger2 = AnimElem = 3, >= 0 && AnimElem = 3, < 4
+anim = ifelse (AnimElem = 2, >= 0 && AnimElem = 2, < 20, 1507,1508)
+id = 1500
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1520, 4.2] 
+type = Explod
+trigger1 = AnimElem = 2
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1520, 5]
+type = AfterImage
+trigger1 = AnimElem = 2
+time = 20
+length = 20
+PalBright = 0,0,0
+PalContrast = 128,128,128
+PalAdd = 0,0,0
+PalMul = 1,1,1
+FrameGap = 3
+trans = add1
+ignorehitpause = 1
+
+[State 1520, 6.1]
+type = ChangeState
+trigger1 = MoveGuarded
+value = 1521
+ctrl = 0
+
+[State 1520, 6.2]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Heavy Darkness Smasher - Guarded
+
+[Statedef 1521]
+type    = S
+movetype= A
+physics = S
+juggle  = 1
+poweradd= 0
+ctrl = 0
+anim = 1501
+sprpriority = 2
+
+[State 1521, 1]
+type = RemoveExplod
+trigger1 = Time = 0
+id = 1500
+
+[State 1521, 2]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = S, SA
+animtype  = Heavy
+damage = 60,6
+getpower = 20,5
+givepower = 20,7
+guardflag = MA
+hitflag = MAF
+priority = 7, Hit
+pausetime = 10,10
+sparkno = S8003
+sparkxy = -10,-40
+guard.sparkno = S8007
+hitsound   = S1,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -6,-3
+air.type = Low
+air.velocity = -6,-3
+air.juggle = 3
+fall = 1
+fall.recover = 0
+envshake.time = 5
+envshake.ampl = 3
+
+[State 1521, 3.1]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 3,2
+channel = 0
+
+[State 1521, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 2,2
+channel = 1
+
+[State 1521, 4] 
+type = Explod
+trigger1 = AnimElem = 2
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1521, 5]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Heavy Darkness Smasher - Sucess
+
+[Statedef 1522]
+Type = S
+Movetype = A
+Physics = S
+ctrl = 0
+anim = 1502
+
+[State 1522, 1]
+type = ChangeAnim
+trigger1 = time = 0
+value = 1502
+
+[State 1522, 2]
+type = TargetState
+trigger1 = time = 0
+value = 1505
+
+[State 1522, 3]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+ignorehitpause = 1
+
+[State 1522, 4]
+type = VelSet
+trigger1 = time >= 0
+x = 14
+
+[State 1522, 5]
+type = TargetBind
+trigger1 = time >= 0
+pos = 15,-60
+
+[State 1522, 6]
+type = PlaySnd
+trigger1 = time = 0
+value = 1500,1
+channel = 1
+
+[State 1522, 7] 
+type = Explod
+trigger1 = Time%7 = 0
+anim = 1530
+postype = p1
+pos = -50,0
+ownpal = 1
+ignorehitpause = 1
+sprpriority = -1
+
+[State 1522, 8]
+type = Width
+trigger1 = frontedgedist > 60
+edge = 60,0
+player = 0,0
+
+[State 1522, 9]
+type = ChangeState
+trigger1 = frontedgedist < 15
+value = 1523
+
+;---------------------------------------------------------------------------
+; Heavy Darkness Smasher - Hit Wall
+
+[Statedef 1523]
+Type = S
+Movetype = A
+Physics = S
+velset = 0,0
+ctrl = 0
+anim = 1503
+poweradd = 40
+
+[State 1523, 1]
+type = ChangeAnim
+trigger1 = time = 0
+value = 1503
+
+[State 1523, 2]
+type = PosAdd
+trigger1 = time = 0
+x = -90
+
+[State 1523, 3.1]
+type = Targetstate
+trigger1 = time = 0
+value = 1506
+
+[State 1523, 3.2]
+type = TargetBind
+trigger1 = Time = 0
+pos = 15,-60
+
+[State 1523, 3.3]
+type = TargetBind
+trigger1 = AnimElem = 2
+pos = 25,-60
+
+[State 1523, 3.4]
+type = TargetBind
+trigger1 = AnimElem = 3
+pos = 100, -75
+
+[State 1523, 4.1]
+type = HitAdd
+trigger1 = Animelem = 3
+value = 1
+
+[State 1523, 4.2]
+type = TargetLifeAdd
+trigger1 = Animelem = 3
+value = floor(-120/(1+(Var(32)/5.0)))
+
+[State 1523, 4.3]
+type = TargetPowerAdd
+trigger1 = Animelem = 3
+value = 40
+
+[State 1523, 5]
+type = EnvShake
+trigger1 = Animelem = 3
+time = 20
+ampl = -10
+
+[State 1523, 6]
+type = SprPriority
+trigger1 = Animelem = 3, >= 0
+value = 3
+
+[State 1523, 7.1]
+type = PlaySnd
+trigger1 = Animelem = 2
+value = 3,2
+channel = 0
+
+[State 1523, 7.2]
+type = PlaySnd
+trigger1 = Animelem = 3
+value = 1500,2
+channel = 1
+
+[State 1523, 8.1]
+type = Explod
+trigger1 = Animelem = 3
+anim = 8003
+pos = 100,-75
+postype = P1
+sprpriority = 10
+ownpal = 1
+
+[State 1523, 8.2] 
+type = Explod
+trigger1 = AnimElem = 2
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1523, 8.3] 
+type = Explod
+trigger1 = AnimElem = 3
+anim = 1535
+postype = p1
+pos = 100,-75
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 9
+
+[State 1523, 8.4] 
+type = Explod
+trigger1 = AnimElem = 3
+anim = 1536
+postype = p1
+pos = 100,-75
+ownpal = 1
+ignorehitpause = 1
+sprpriority = -9
+
+[State 1523, 8.5] 
+type = Explod
+trigger1 = Animelem = 3
+anim = 8670
+postype = p1
+pos = 110,-70
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1523, 9]
+type = ChangeState
+trigger1 = animtime = 0
+value = 775
+ctrl = 0
+
+;---------------------------------------------------------------------------
+;------------------------- Somersault Skull Diver --------------------------
+;---------------------------------------------------------------------------
+
+;---------------------------------------------------------------------------
+; Light Somersault Skull Diver - Attack
+
+[Statedef 1600]
+type    = S
+movetype= A
+physics = S
+juggle  = 8
+poweradd= 40
+ctrl = 0
+anim = 1600
+sprpriority = 2
+
+[State 1600, 1]
+type = StateTypeSet
+trigger1 = AnimElem = 2
+statetype = A
+movetype = A
+physics = N
+
+[State 1600, 2]
+type = NotHitBy
+trigger1 = Time < 8
+value = SCA
+
+[State 1600, 3.1]
+type = PlaySnd
+trigger1 = animelem = 2
+value = 3, 0
+channel = 0
+
+[State 1600, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 2,2
+channel = 1
+
+[State 1600, 4.1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 6
+y = -12
+
+[State 1600, 4.2]
+type = VelAdd
+trigger1 = AnimElem = 2, >= 0
+y = 0.47
+
+[State 1600, 5]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1600, 6.1]
+type = ChangeState
+triggerall = AnimElem = 4, >= 0
+trigger1 = command = "x"
+value = 1605
+
+[State 1600, 6.2]
+type = ChangeState
+triggerall = AnimElem = 4, >= 0
+trigger1 = command = "y"
+value = 1615
+
+[State 1600, 6.3]
+type = ChangeState
+triggerall = AnimElem = 4, >= 0
+trigger1 = command = "z"
+value = 1625
+
+[State 1600, 6.4]
+type = ChangeState
+trigger1 = AnimElem = 5, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; Light Somersault Skull Diver - Attack
+
+[Statedef 1605]
+type    = A
+movetype= A
+physics = A
+juggle  = 1
+ctrl = 0
+anim = 1605
+sprpriority = 2
+
+[State 1605, 1]
+type = Turn
+trigger1 = P2Dist X < 0 && Time = 0
+
+[State 1605, 2.1]
+type = VelSet
+trigger1 = AnimElem = 1
+x = -2
+y = -5
+
+[State 1605, 2.2]
+type = VelAdd
+trigger1 = AnimElem = 3, >= 0
+x = 0.35
+
+[State 1605, 3]
+type = HitDef
+trigger1 = Time = 0
+attr = A, SA
+damage = floor(80/(1+(Var(32)/5.0))),8
+getpower = 27,6
+givepower = 27,9
+animtype = Heavy
+hitflag = MA
+guardflag = H
+priority = 5, Hit
+pausetime = 10,10
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,0
+hitsound   = S1,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 15
+ground.velocity = -12
+air.velocity = -6,-6
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 5
+envshake.ampl = 3
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1605, 4]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8603
+id = 8600
+postype = p2
+pos = 0,-30
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+
+[State 1605, 5]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8603
+id = 8601
+postype = p2
+pos = -20,-60
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+
+[State 1605, 6.1]
+type = Explod
+anim = 8005
+trigger1 = MoveHit
+postype = P2
+pos = -10,-70
+ownpal = 1
+scale = 0.9,0.9
+sprpriority = 4 
+persistent = 0
+ignorehitpause = 1
+
+[State 1605, 6.2]
+type = Explod
+trigger1 = AnimElem = 8, > 5 && NumExplod(1601) = 0
+anim = 1601
+id = 1601
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removetime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1605, 6.3]
+type = Explod
+trigger1 = AnimElem = 8
+anim = 1602
+id = 1602
+pos = 15,25
+postype = p1
+sprpriority = 4
+ownpal = 1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1605, 7.1]
+type = PlaySnd
+trigger1 = AnimElem = 8
+value = 1000,0
+channel = 0
+
+[State 1605, 7.2]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 2,2
+channel = 1
+
+[State 1605, 7.3]
+type = PlaySnd
+trigger1 = AnimElem = 8
+value = 1600,1
+channel = 1
+
+[State 1605, 8]
+type = ChangeState
+trigger1 = AnimElem = 6, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; Medium Somersault Skull Diver - Attack
+
+[Statedef 1610]
+type    = S
+movetype= A
+physics = S
+juggle  = 8
+poweradd= 43
+ctrl = 0
+anim = 1600
+sprpriority = 2
+
+[State 1610, 1]
+type = StateTypeSet
+trigger1 = AnimElem = 2
+statetype = A
+movetype = A
+physics = N
+
+[State 1610, 2]
+type = NotHitBy
+trigger1 = Time < 8
+value = SCA
+
+[State 1610, 3.1]
+type = PlaySnd
+trigger1 = animelem = 2
+value = 3, 0
+channel = 0
+
+[State 1610, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 2,2
+channel = 1
+
+[State 1610, 4.1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 6.5
+y = -12
+
+[State 1610, 4.2]
+type = VelAdd
+trigger1 = AnimElem = 2, >= 0
+y = 0.47
+
+[State 1610, 5]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1610, 6.1]
+type = ChangeState
+triggerall = AnimElem = 4, >= 0
+trigger1 = command = "x"
+value = 1605
+
+[State 1610, 6.2]
+type = ChangeState
+triggerall = AnimElem = 4, >= 0
+trigger1 = command = "y"
+value = 1615
+
+[State 1610, 6.3]
+type = ChangeState
+triggerall = AnimElem = 4, >= 0
+trigger1 = command = "z"
+value = 1625
+
+[State 1610, 6.4]
+type = ChangeState
+trigger1 = AnimElem = 5, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; Medium Somersault Skull Diver - Attack
+
+[Statedef 1615]
+type    = A
+movetype= A
+physics = A
+juggle  = 1
+ctrl = 0
+anim = 1605
+sprpriority = 2
+
+[State 1615, 1]
+type = Turn
+trigger1 = P2Dist X < 0 && Time = 0
+
+[State 1615, 2.1]
+type = VelSet
+trigger1 = AnimElem = 1
+x = -2
+y = -5
+
+[State 1615, 2.2]
+type = VelAdd
+trigger1 = AnimElem = 3, >= 0
+x = 0.35
+
+[State 1615, 3]
+type = HitDef
+trigger1 = Time = 0
+attr = A, SA
+damage = floor(85/(1+(Var(32)/5.0))),9
+getpower = 28,6
+givepower = 28,9
+animtype = Heavy
+hitflag = MA
+guardflag = H
+priority = 5, Hit
+pausetime = 10,10
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,0
+hitsound   = S1,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 15
+ground.velocity = -12
+air.velocity = -6,-6
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 10
+envshake.ampl = 5
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1615, 4]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8602
+id = 8600
+postype = p2
+pos = 0,-30
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+
+[State 1615, 5]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8603
+id = 8601
+postype = p2
+pos = -20,-60
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+
+[State 1615, 6.1]
+type = Explod
+anim = 8005
+trigger1 = MoveHit
+postype = P2
+pos = -10,-70
+ownpal = 1
+scale = 0.9,0.9
+sprpriority = 4 
+persistent = 0
+ignorehitpause = 1
+
+[State 1615, 6.2]
+type = Explod
+trigger1 = AnimElem = 8, > 5 && NumExplod(1601) = 0
+anim = 1601
+id = 1601
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removetime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1615, 6.3]
+type = Explod
+trigger1 = AnimElem = 8
+anim = 1602
+id = 1602
+pos = 15,25
+postype = p1
+sprpriority = 4
+ownpal = 1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1615, 7.1]
+type = PlaySnd
+trigger1 = AnimElem = 8
+value = 1000,0
+channel = 0
+
+[State 1615, 7.2]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 2,2
+channel = 1
+
+[State 1615, 7.3]
+type = PlaySnd
+trigger1 = AnimElem = 8
+value = 1600,1
+channel = 1
+
+[State 1615, 8]
+type = ChangeState
+trigger1 = AnimElem = 6, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; Heavy Somersault Skull Diver - Attack
+
+[Statedef 1620]
+type    = S
+movetype= A
+physics = S
+juggle  = 8
+poweradd= 45
+ctrl = 0
+anim = 1600
+sprpriority = 2
+
+[State 1620, 1]
+type = StateTypeSet
+trigger1 = AnimElem = 2
+statetype = A
+movetype = A
+physics = N
+
+[State 1620, 2]
+type = NotHitBy
+trigger1 = Time < 8
+value = SCA
+
+[State 1620, 3.1]
+type = PlaySnd
+trigger1 = animelem = 2
+value = 3, 0
+channel = 0
+
+[State 1620, 3.2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 2,2
+channel = 1
+
+[State 1620, 4.1]
+type = VelSet
+trigger1 = AnimElem = 2
+x = 7
+y = -12
+
+[State 1620, 4.2]
+type = VelAdd
+trigger1 = AnimElem = 2, >= 0
+y = 0.47
+
+[State 1620, 5]
+type = Explod
+trigger1 = AnimElem = 1
+anim = 8510
+postype = p1
+pos = 20,4
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 8
+
+[State 1620, 6.1]
+type = ChangeState
+triggerall = AnimElem = 4, >= 0
+trigger1 = command = "x"
+value = 1605
+
+[State 1620, 6.2]
+type = ChangeState
+triggerall = AnimElem = 4, >= 0
+trigger1 = command = "y"
+value = 1615
+
+[State 1620, 6.3]
+type = ChangeState
+triggerall = AnimElem = 4, >= 0
+trigger1 = command = "z"
+value = 1625
+
+[State 1620, 6.4]
+type = ChangeState
+trigger1 = AnimElem = 5, >= 0 && Pos Y >= 0
+value = 2125
+
+;---------------------------------------------------------------------------
+; Heavy Somersault Skull Diver - Attack
+
+[Statedef 1625]
+type    = A
+movetype= A
+physics = A
+juggle  = 1
+ctrl = 0
+anim = 1605
+sprpriority = 2
+
+[State 1625, 1]
+type = Turn
+trigger1 = P2Dist X < 0 && Time = 0
+
+[State 1625, 2.1]
+type = VelSet
+trigger1 = AnimElem = 1
+x = -2
+y = -5
+
+[State 1625, 2.2]
+type = VelAdd
+trigger1 = AnimElem = 3, >= 0
+x = 0.35
+
+[State 1625, 3]
+type = HitDef
+trigger1 = Time = 0
+attr = A, SA
+damage = floor(90/(1+(Var(32)/5.0))),9
+getpower = 30,7
+givepower = 30,10
+animtype = Heavy
+hitflag = MA
+guardflag = H
+priority = 5, Hit
+pausetime = 10,10
+guard.sparkno = S8007
+sparkno = S8003
+sparkxy = -10,0
+hitsound   = S1,2
+guardsound = S0,1
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 15
+ground.velocity = -12
+air.velocity = -6,-6
+air.cornerpush.veloff = 0
+air.fall = 1
+fall.recover = 0
+air.recover = 0
+envshake.time = 15
+envshake.ampl = 7
+palfx.time = 40
+palfx.add = 40,40,40
+palfx.mul = 100,100,100
+palfx.sinadd = 80,80,80,5
+palfx.color = 0
+
+[State 1625, 4]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8600) < 1)
+anim = 8602
+id = 8600
+postype = p2
+pos = 0,-30
+ownpal = 1
+sprpriority = 100
+bindtime = -1
+ignorehitpause = 1
+
+[State 1625, 5]
+type = Explod
+trigger1 = (MoveHit) && (P2MoveType = H) && (NumExplod(8601) < 1)
+anim = 8602
+id = 8601
+postype = p2
+pos = -20,-60
+ownpal = 1
+sprpriority = -100
+bindtime = -1
+ignorehitpause = 1
+
+[State 1625, 6.2]
+type = Explod
+trigger1 = AnimElem = 8, > 5 && NumExplod(1601) = 0
+anim = 1601
+id = 1601
+pos = 0,0
+postype = p1
+sprpriority = 3
+ownpal = 1
+bindtime = -1
+removetime = -1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1625, 6.3]
+type = Explod
+trigger1 = AnimElem = 8
+anim = 1602
+id = 1602
+pos = 15,25
+postype = p1
+sprpriority = 4
+ownpal = 1
+removeongethit = 1
+ignorehitpause = 1
+
+[State 1625, 7.1]
+type = PlaySnd
+trigger1 = AnimElem = 8
+value = 1000,0
+channel = 0
+
+[State 1625, 7.2]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 2,2
+channel = 1
+
+[State 1625, 7.3]
+type = PlaySnd
+trigger1 = AnimElem = 8
+value = 1600,1
+channel = 1
+
+[State 1625, 8]
+type = ChangeState
+trigger1 = AnimElem = 6, >= 0 && Pos Y >= 0
+value = 2125
