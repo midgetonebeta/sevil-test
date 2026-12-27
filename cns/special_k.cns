@@ -1001,37 +1001,37 @@ y = 0.47
 
 [State 2101, 4.1]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "x" || command = "hold_x"
 value = 2102
 
 [State 2101, 4.2]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "y" || command = "hold_y"
 value = 2112
 
 [State 2101, 4.3]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "z" || command = "hold_z"
 value = 2122
 
 [State 2101, 5.1]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "a" || command = "hold_a"
 value = 2152
 
 [State 2101, 5.2]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "b" || command = "hold_b"
 value = 2162
 
 [State 2101, 5.3]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "c" || command = "hold_c"
 value = 2172
 
@@ -1312,37 +1312,37 @@ y = 0.47
 
 [State 2111, 4.1]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "x" || command = "hold_x"
 value = 2102
 
 [State 2111, 4.2]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "y" || command = "hold_y"
 value = 2112
 
 [State 2111, 4.3]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "z" || command = "hold_z"
 value = 2122
 
 [State 2111, 5.1]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "a" || command = "hold_a"
 value = 2152
 
 [State 2111, 5.2]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "b" || command = "hold_b"
 value = 2162
 
 [State 2111, 5.3]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "c" || command = "hold_c"
 value = 2172
 
@@ -1623,37 +1623,37 @@ y = 0.47
 
 [State 2121, 4.1]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "x" || command = "hold_x"
 value = 2102
 
 [State 2121, 4.2]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "y" || command = "hold_y"
 value = 2112
 
 [State 2121, 4.3]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "z" || command = "hold_z"
 value = 2122
 
 [State 2121, 5.1]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "a" || command = "hold_a"
 value = 2152
 
 [State 2121, 5.2]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "b" || command = "hold_b"
 value = 2162
 
 [State 2121, 5.3]
 type = ChangeState
-triggerall = AnimElem = 3, = [0,6]
+triggerall = AnimElemTime(3) = [0,6]
 trigger1 = command = "c" || command = "hold_c"
 value = 2172
 

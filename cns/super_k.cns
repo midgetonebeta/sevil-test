@@ -630,7 +630,7 @@ x = 15
 
 [State 4015, 2.2]
 type = VelAdd
-trigger1 = AnimElem = 3, = [0,20)
+trigger1 = AnimElemTime(3) = [0,20)
 x = -0.3
 
 [State 4015, 2.3]
@@ -640,7 +640,7 @@ x = 0
 
 [State 4015, 2.4]
 type = PlayerPush
-trigger1 = AnimElem = 3, = [0,20]
+trigger1 = AnimElemTime(3) = [0,20]
 value = 0
 
 [State 4015, 3]

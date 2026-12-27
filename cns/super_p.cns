@@ -5547,7 +5547,7 @@ pos = 10,-125
 
 [State 3515, 7.2]
 type = TargetBind
-trigger1 = AnimElem = 2, [0,4]
+trigger1 = AnimElemTime(2) = [0,4]
 pos = -95,-36
 
 [State 3515, 7.3]

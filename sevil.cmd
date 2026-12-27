@@ -3117,6 +3117,7 @@ triggerall = Var(59) != 2
 triggerall = command = "c"
 trigger1 = statetype = A
 trigger1 = ctrl
+trigger2 = p2statetype = A
 trigger2 = stateno = [600,620]
 trigger2 = movecontact = 1
 trigger3 = p2statetype = A
@@ -3134,25 +3135,13 @@ trigger4 = Stateno = 730
 
 [State -1]
 type = VarSet
-trigger1 = command = "cpu_1"
-trigger2 = command = "cpu_2"
-trigger3 = command = "cpu_3"
-trigger4 = command = "cpu_4"
-trigger5 = command = "cpu_5"
-trigger6 = command = "cpu_6"
-trigger7 = command = "cpu_7"
-trigger8 = command = "cpu_8"
-trigger9 = command = "cpu_9"
-trigger10 = command = "cpu_10"
-trigger11 = command = "cpu_11"
-trigger12 = command = "cpu_12"
-trigger13 = command = "cpu_13"
-trigger14 = command = "cpu_14"
-trigger15 = command = "cpu_15"
-trigger16 = command = "cpu_16"
-trigger17 = command = "cpu_17"
-trigger18 = command = "cpu_18"
-trigger19 = command = "cpu_19"
-trigger20 = command = "cpu_20"
+trigger1 = AILevel > 0
 v = 59
 value = 1
+
+; Turn A.I. off again when the computer stops controlling him
+[State -1]
+type = VarSet
+trigger1 = AILevel = 0 && Var(59) = 1
+v = 59
+value = 0
